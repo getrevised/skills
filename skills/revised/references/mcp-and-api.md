@@ -39,7 +39,7 @@ Use MCP for a handful of names or a shortlist. Use REST for a pass over the whol
 | `watch_listing` | `PUT /watching/{listing_type}/{id}` | all; a cap per plan | free |
 | `unwatch_listing` | `DELETE /watching/{listing_type}/{id}` | all | free |
 | `list_watched` | `GET /watching` | all | free |
-| `estimate_value` | `GET /valuation?domain=` | all | **spends credits**, only with `confirm: true` |
+| `estimate_value` | `GET /valuation?domain=` | all | **spends credits**, only with `confirm: true`, and only when we can put a figure on the name (`junk: true` and a failed call are free) |
 | `check_spam_history` | `POST /history` | all | **spends credits**, only with `confirm: true` |
 | `get_spam_history_check` | `GET /history/{id}` | all | free (polling) |
 | `add_my_domains` | `POST /my-domains` | Starter, Business | free |
@@ -249,7 +249,7 @@ Branch on `tier`, never on the boolean `featured` field and never on whether `do
 
 ## estimate_value
 
-Any name you type; reads only that name. Returns `low_usd` (10th percentile), `estimate_usd` (the aftermarket point estimate), `high_usd` (90th percentile), `model_version` and `note`, in whole US dollars. **Lead with the range.** The model learns from aftermarket sales, so `estimate_usd` runs high for names that have dropped or expired, which usually sell near `low_usd`. Call it a directional estimate, never an appraisal or a promised price. It costs credits (read the price from `whoami`): call without `confirm` first, which spends nothing and answers `status: "confirmation_required"` with the price, then again with `confirm: true` only after the person agrees (`INSUFFICIENT_CREDITS` spends nothing and carries `action_url`). Each call takes 4 to 8 seconds and has its own per-minute limit (`RATE_LIMITED` with `retry_after_seconds`); `VALUATION_UNAVAILABLE` is worth one retry later. On REST, set a client timeout of 20 seconds or more.
+Any name you type; reads only that name. Returns `low_usd` (10th percentile), `estimate_usd` (the aftermarket point estimate), `high_usd` (90th percentile), `model_version` and `note`, in whole US dollars. **Lead with the range.** The model learns from aftermarket sales, so `estimate_usd` runs high for names that have dropped or expired, which usually sell near `low_usd`. Call it a directional estimate, never an appraisal or a promised price. It costs credits (read the price from `whoami`): call without `confirm` first, which spends nothing and answers `status: "confirmation_required"` with the price, then again with `confirm: true` only after the person agrees (`INSUFFICIENT_CREDITS` spends nothing and carries `action_url`). It is charged only when we can put a figure on the name: a name with too little signal comes back `junk: true` with null `low_usd`, `estimate_usd` and `high_usd` (say there is no estimate, never zero) and costs nothing, like a failed call. Each call takes 4 to 8 seconds and has its own per-minute limit (`RATE_LIMITED` with `retry_after_seconds`); `VALUATION_UNAVAILABLE` is worth one retry later. On REST, set a client timeout of 20 seconds or more.
 
 ## check_spam_history
 
