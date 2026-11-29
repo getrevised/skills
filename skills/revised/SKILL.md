@@ -63,7 +63,7 @@ Details and the Google link: `references/policy.md`. Read it before step 5 and a
 | What a name might sell for | `estimate_value` (confirm first) |
 | What a site was over the years, screened for spam | `check_spam_history` (confirm first; `get_spam_history_check` if it returns an id) |
 | Domains in auction on GoDaddy Auctions, drop.com.au or DropCatch, with link, traffic and value signals | `search_auctions`, then `get_auction` on the survivors (free; only when the server lists them) |
-| Names about to drop (registry expiry or auction end), same signals as auctions | `search_expiring` (free; only when the server lists it; plans that see every name) |
+| Names about to drop (the app's Auctions "Drops soon" filter), same signals as auctions | `search_expiring` (an alias, kept for existing integrations; free; only when the server lists it; Starter and Business) |
 | To keep a directory listing away from other accounts while deciding | `hold_domain`, `extend_hold`, `release_hold`, `list_holds` |
 | To keep an eye on an expired listing or an auction without reserving it | `watch_listing`, `unwatch_listing`, `list_watched` (free) |
 | To watch their own domains for changes | `add_my_domains`, `list_my_domains`, `list_my_domain_changes` and the related my-domains tools |

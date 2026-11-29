@@ -2,13 +2,13 @@
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "832b7154a853968897d61be03a0c19aa6d78f34825abac68aa7af4fdc7eb938c",
-      "size": 29125
+      "sha256": "7d31eaae97e2e43a5f978023df70d2744c6858482a6243f79a56ee8fbd0482c5",
+      "size": 29170
     },
     {
       "path": "references/mcp-and-api.md",
-      "sha256": "de0caa9dcae2051dc5accf181c2a86f62ad805fb4465758baac9b97d17eadb49",
-      "size": 42790
+      "sha256": "91eb9a9db1c0b6443934b4dcc3deae2e27762693a5e09aa6ad62ce94d1b78d38",
+      "size": 42941
     },
     {
       "path": "references/policy.md",

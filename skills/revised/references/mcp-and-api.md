@@ -152,7 +152,7 @@ A name in the pool is not thereby a directory listing.
 
 ## search_expiring
 
-Names about to drop, from the Expiring view. Same rows and filters as `search_auctions` (no `state`; `ended` sort does not apply): `ends_at` is the listing's end when there is one, else the registry expiry, and `ending_soon` is the default order. The page also carries `total` and `total_capped` (cap 10,000). Errors: `UPGRADE_REQUIRED` (Free cannot page; only plans that see every name get expiring names), `NOT_AVAILABLE` (the view is not switched on yet), `INVALID_ARGUMENT`, `AUCTIONS_UNAVAILABLE`. REST: `GET /expiring`, 404 while the view is off.
+Names about to drop. Expiring is part of Auctions (the app shows it as the Auctions "Drops soon" filter: expiring-stage names with no live auction); this tool and `GET /expiring` stay as aliases. Same rows and filters as `search_auctions` (no `state`; `ended` sort does not apply): `ends_at` is the listing's end when there is one, else the registry expiry, and `ending_soon` is the default order. The page also carries `total` and `total_capped` (cap 10,000). Errors: `UPGRADE_REQUIRED` (Free cannot page; only plans that see every name get expiring names), `NOT_AVAILABLE` (the view is not switched on yet), `INVALID_ARGUMENT`, `AUCTIONS_UNAVAILABLE`. REST: `GET /expiring`, 404 while the view is off.
 
 Auction rows may also carry `auction_type` (GoDaddy) and `minimum_next_bid_usd` (DropCatch) when the source gave one. There is no buy-now or renewal price field: Revised does not hold them.
 
