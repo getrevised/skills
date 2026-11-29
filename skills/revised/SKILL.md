@@ -2,7 +2,7 @@
 name: revised
 metadata:
   author: revised
-  version: "2.4.0"
+  version: "2.12.0"
 description: Look up, find, vet, monitor, register and redirect domain names with Revised (https://getrevised.com), through its MCP server (https://getrevised.com/api/mcp) or REST API. Use when a user wants what is known about a domain (backlinks, linking sites, traffic rank, Agent Citability, registration and expiry, archive and spam history, an estimated value), wants an expired or dropped domain with real link history that fits their own site, wants to watch their own domains for changes, needs help registering a name (Cloudflare, Vercel or Porkbun, which agents can drive), or wants a 301/410 redirect map from an old domain's linked URLs. Covers connecting the MCP server, choosing between lookup, pool search and directory search, vetting, hold rules per plan, paid checks, registration only after the user confirms, and expired-domain-abuse policy limits.
 ---
 
@@ -30,16 +30,16 @@ Credits are separate from the plan. Some tools spend them; everything else is fr
 
 | Tool | When it spends |
 |---|---|
-| `lookup_domain` | **Automatically**, with no confirm step, once per name per 24 hours (a repeat, a retry or a poll of the same name inside that window is free). It costs less when we only hold registration data for the name; the reply's `credits_spent` says which applied. Tell the person it costs credits before the first lookup. |
+| `lookup_domain` | **Automatically**, with no confirm step, once per name per 24 hours (a repeat, a retry or a poll of the same name inside that window is free). It includes email reputation, and the reply's `credits_spent` says what was charged. Tell the person it costs credits before the first lookup. |
 | `check_availability` | **Automatically**, with no confirm step, per name that gets an answer (`available` or `registered`). A name that comes back `unknown` or `rejected` is free, and so is a repeat of the same name inside 24 hours. Tell the person it costs credits before the first call. |
-| `check_email_reputation` | **Automatically**, with no confirm step, only for a COMPLETE report (every list we check answered, plus email health), once per domain per 24 hours. A `partial` report (a list could not be checked) and a failed check are free. Tell the person it costs credits before the first call. |
+| `check_email_reputation` | A lookup already includes email reputation; this is for an explicit fresh re-check. **Automatically**, with no confirm step, only for a COMPLETE report (every list we check answered, plus email health), once per domain per 24 hours. A `partial` report (a list could not be checked) and a failed check are free. Tell the person it costs credits before the first call. |
 | `lookup_domain` with `live: true` | Only with `confirm: true`. Call without `confirm` first for the estimate. |
 | `send_feedback` | Never: it is free. Offer it, and send only after the person agrees to the text. |
 | `estimate_value` | Only with `confirm: true`. |
 | `check_spam_history` | Only with `confirm: true`; a failed check is refunded. |
 | `run_deep_check` | Only with `confirm: true`; each section is priced separately. |
 
-For every confirm-gated tool: call it without `confirm`, show the person the price it returns, and call again with `confirm: true` only after they agree in this conversation. Free: `whoami`, `list_categories`, `search_domains`, `search_pool`, `search_auctions`, `get_auction`, `get_domain`, the hold tools, My domains, polling a check, and the credit read tools. If a call answers `INSUFFICIENT_CREDITS`, nothing was spent. On `INSUFFICIENT_CREDITS`, or a reply with `low_balance: true`, give the person the `action_url` verbatim and say what it is for (`action: "upgrade"` on Free, which cannot top up; `top_up` on a paid plan). You cannot top up or upgrade for them.
+For every confirm-gated tool: call it without `confirm`, show the person the price it returns, and call again with `confirm: true` only after they agree in this conversation. Free: `whoami`, `list_categories`, `search_domains`, `search_pool`, `search_auctions`, `get_auction`, `get_domain`, the hold tools, the watch tools, My domains and its alert and webhook tools, the support tools, polling a check, and the credit read tools. If a call answers `INSUFFICIENT_CREDITS`, nothing was spent. On `INSUFFICIENT_CREDITS`, or a reply with `low_balance: true`, give the person the `action_url` verbatim and say what it is for (`action` is `top_up`: every plan can buy credits, and Free pays as it goes). You cannot top up or upgrade for them.
 
 ## Policy guardrail (read first)
 
@@ -62,11 +62,13 @@ Details and the Google link: `references/policy.md`. Read it before step 5 and a
 | Curated expired names with link history, ranked | `list_categories`, then `search_domains`, then `get_domain` on the survivors |
 | What a name might sell for | `estimate_value` (confirm first) |
 | What a site was over the years, screened for spam | `check_spam_history` (confirm first; `get_spam_history_check` if it returns an id) |
-| Domains in auction on GoDaddy Auctions or drop.com.au, with link, traffic and value signals | `search_auctions`, then `get_auction` on the survivors (free; only when the server lists them) |
+| Domains in auction on GoDaddy Auctions, drop.com.au or DropCatch, with link, traffic and value signals | `search_auctions`, then `get_auction` on the survivors (free; only when the server lists them) |
+| Names about to drop (registry expiry or auction end), same signals as auctions | `search_expiring` (free; only when the server lists it; plans that see every name) |
 | To keep a directory listing away from other accounts while deciding | `hold_domain`, `extend_hold`, `release_hold`, `list_holds` |
+| To keep an eye on an expired listing or an auction without reserving it | `watch_listing`, `unwatch_listing`, `list_watched` (free) |
 | To watch their own domains for changes | `add_my_domains`, `list_my_domains`, `list_my_domain_changes` and the related my-domains tools |
 | To know right now whether a name is registered | `check_availability` (spends credits automatically per answered name; tell the person first) |
-| Whether a domain or its mail servers are on spam blocklists, and whether SPF, DMARC and DKIM are set up | `check_email_reputation` (spends credits automatically for a complete report; tell the person first) |
+| Whether a domain or its mail servers are on spam blocklists, and whether SPF, DMARC and DKIM are set up | Already in `lookup_domain`'s `email_reputation`; `check_email_reputation` only for a fresh re-check (spends credits automatically for a complete report; tell the person first) |
 | To tell the Revised team something is wrong or missing | `send_feedback` (free; offer it and ask before sending) |
 | A deeper link report on one name | `run_deep_check` (price first, spends only on `confirm: true`), then `get_deep_check` |
 
@@ -99,8 +101,8 @@ The user needs a Revised account (https://getrevised.com). Creating one is a hum
 
 Call `whoami` (MCP) or `GET /api/v1/me` (REST). It is free and returns the plan, rate limit, hold allowance, per-feature allowances and prices, credit balance and the current skill version. Trust it over this skill. Plans, as published (https://getrevised.com/pricing):
 
-- **Free**: lookups (with a daily cap), directory search and My domains. Free sees free listings (`open` tier); no holds, no pool search. New listings appear later than on paid plans, and a listing's value shows as a band only.
-- **Starter**: every name shown, pool search, the exact estimated value on listings, a small hold allowance, new listings immediately.
+- **Free**: a one-off 100-credit trial (no monthly refill), then pay as you go (top up from $10); lookups (with a daily cap), directory and auction search, and the watch list. Free sees free listings (`open` tier); no holds, no pool search, no expiring names, no My domains monitoring or webhooks. New listings appear later than on paid plans.
+- **Starter**: monthly credits, every name shown, pool search, expiring names, My domains monitoring with email alerts and a webhook, a small hold allowance, new listings immediately.
 - **Business**: everything in Starter, plus a larger hold allowance with longer windows, higher rate limits, larger pool pages and the REST `since` change feed (for pipelines).
 
 Do not quote prices, limits or counts from memory: read them from `whoami` or send the user to the pricing page. Tell the user their plan, their credits and which tools cost credits. If they are on Free and the shortlist needs names Free does not see, or the pool, say a paid plan is needed.
@@ -130,7 +132,7 @@ Searching is free. Filter structurally; free text is weak and does not match rea
 4. Take full rows (`get_domain`) only for the 5-10 survivors.
 5. On Starter or Business, `search_pool` reaches names outside the directory by raw metrics (referring domains, backlinks, traffic rank, archive dates, availability). Pool rows carry no score, category or curation, so vet a pool name harder than a listing.
 
-Revised Score is an exact number (`revised_score_exact`), relative to the whole directory. Referring domains, backlinks and snapshots are bands: a band is a range, not a measurement; do not average bands or present a midpoint as a figure.
+Revised Score is an exact number (`revised_score_exact`), relative to the whole directory, on every plan. Referring domains, backlinks, age and estimated value also come as exact values (`referring_domains_exact`, `backlinks_exact`, `age_years`, `estimated_value_cents`) beside their bands. Quote the exact value when a row has it. A band is a range, not a measurement: do not average bands or present a midpoint as a figure. `snapshots` is only a band.
 
 ### 5. Vet each candidate against the user's site
 
@@ -197,7 +199,7 @@ Show the user the full map and get approval before they deploy it.
 
 ## Look up one name
 
-1. Tell the person a lookup spends credits, then call `lookup_domain` with `domain`. The charge is automatic, once per name per 24 hours; the reply carries `credits_spent` and `balance`. The stored record comes back at once. Each section (`registration`, `links`, `traffic`, `technology`, `archive`, `valuation`, `history`, `citability`) is either `held` with an `as_of` date or `not_held` with a reason. `not_held` means Revised holds nothing, never zero and never proof about the name.
+1. Tell the person a lookup spends credits, then call `lookup_domain` with `domain`. The charge is automatic, once per name per 24 hours; the reply carries `credits_spent` and `balance`. The stored record comes back at once. Email reputation comes with every lookup under `email_reputation` (`ok`, `pending` to poll, or `failed`) at no extra charge. Each section (`registration`, `links`, `traffic`, `technology`, `archive`, `valuation`, `history`, `citability`) is either `held` with an `as_of` date or `not_held` with a reason. `not_held` means Revised holds nothing, never zero and never proof about the name.
 2. The reply carries a `coverage` summary. When `coverage.suggest_live` is true most sections are not held: say so, and offer the live fill below instead of treating the sparse record as an answer. A name where we hold only registration data costs less; never type the price.
 3. If sections the user needs are missing or stale, call with `live: true` and no `confirm` to get `live.estimate`, show the price, and only after a yes call again with `live: true, confirm: true`. Sections come back `pending` with a poll handle; call again with `poll` set to the handle after `after_ms`. A poll spends nothing. A section that would cost credits and was not confirmed comes back `not_held` with reason `confirmation_required`.
 4. Add `check_spam_history` and `estimate_value` when the user's question needs them. Both are confirm-gated and slow (seconds), with their own per-minute limits, so use them on the few names that matter.
@@ -209,7 +211,7 @@ Show the user the full map and get approval before they deploy it.
 
 - `price_usd` is the last seen bid (or the listed price), never a final price, and can be hours old. Say "last seen bid". A final price exists only on ended rows where the source publishes a result: `final_price_native` in `currency` (AUD on drop.com.au), plus a USD equivalent `final_price_usd` converted at `fx_rate` on `fx_date`. Quote the native amount and currency, and the USD as an equivalent; never treat `price_usd` as the final price.
 - Default is live auctions only. History is opt-in: pass `state: "ended"` (last 365 days, most recently ended first, needs a `source` today). Ended rows carry the final price fields above plus `outcome` (`sold`, `renewed`, `dropped`, `unknown`, or null before checked) and `outcome_at`; the outcome is an inference from registry data, not a sale record. History costs 0 credits and uses the same daily row cap as live. `get_auction` takes no `state`: an id returns its row either way.
-- The Revised app shows auctions on a curated shelf like the directory: names with links by default. Mirror that: pass `has_links: true` (only names with `cc_linking_domains` or `linked_from_count` of 1 or more) to drop link-less names, and `featured: true` for the curated shelf (live only, not with `state: "ended"`; picked nightly from link, bid and value signals). `sort: "featured"` orders by the shelf's own order, best first. Each live row carries `featured_rank` (1 is best, null when not on the shelf); it is a ranking, not a quality score, so never present it as a rating.
+- The Revised app shows auctions on a curated shelf like the directory: every live auction has links, so `has_links` only filters `state: "ended"`. Pass `featured: true` for the top of the shelf (live only, not with `state: "ended"`; picked nightly from link, bid and value signals). `sort: "featured"` orders by the shelf's own order, best first. Each live row carries `featured_rank` (1 is best, null when not on the shelf); it is a ranking, not a quality score, so never present it as a rating.
 - A null is absent data, never zero. A sort or a minimum filter drops rows without that column.
 - Narrow with `q` (part of the name, 2 to 63 characters), `category`, `linked_from` (linking sites such as `Wikipedia,Hacker News`), `min_linked_from_count`, `min_wayback_years` (whole years of archive history) and `min_citability`. Paging is by `next_cursor`; the MCP tool has no `offset` and returns no total. There is no `linked_from` sort. Ended auctions are closed: never offer a bid link for an ended row.
 - Plans cap what an account reads, as anti-scrape limits and not charges: Free the first page of a search (25 rows, no paging) and 100 rows a day, Starter paging and 2,000 rows a day, Business paging and 20,000 rows a day (UTC). On `UPGRADE_REQUIRED` or `DAILY_CAP` give the person the `upgrade_url`; do not retry in a loop.
@@ -227,7 +229,7 @@ Show the user the full map and get approval before they deploy it.
 
 ## Paid deep checks
 
-`run_deep_check` spends credits on top of the lookup. Call it first without `confirm`: it spends nothing and returns the price, whether the balance covers it, and an `action_url`. Tell the user the price and call again with `confirm: true` only after they agree in this conversation. Then poll `get_deep_check`. Give the person the `action_url` verbatim; an agent cannot top up or upgrade. `get_credit_balance`, `list_credit_transactions` and `list_deep_checks` are free.
+`run_deep_check` spends credits on top of the lookup. Call it first without `confirm`: it spends nothing and returns the price, whether the balance covers it, and an `action_url`. Tell the user the price and call again with `confirm: true` only after they agree in this conversation. Then poll `get_deep_check`. Give the person the `topup_url` and `upgrade_url` verbatim; an agent cannot top up or upgrade. `get_credit_balance`, `list_credit_transactions` and `list_deep_checks` are free.
 
 ## Feedback
 
