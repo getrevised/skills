@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "7d31eaae97e2e43a5f978023df70d2744c6858482a6243f79a56ee8fbd0482c5",
+      "sha256": "c5363d3b401680bd89a84d3bb818bc49563a5a973ea3955cd41e6adb77eebfa9",
       "size": 29170
     },
     {
@@ -32,5 +32,5 @@
     }
   ],
   "name": "revised",
-  "version": "2.12.0"
+  "version": "2.12.1"
 }

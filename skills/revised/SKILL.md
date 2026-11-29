@@ -2,7 +2,7 @@
 name: revised
 metadata:
   author: revised
-  version: "2.12.0"
+  version: "2.12.1"
 description: Look up, find, vet, monitor, register and redirect domain names with Revised (https://getrevised.com), through its MCP server (https://getrevised.com/api/mcp) or REST API. Use when a user wants what is known about a domain (backlinks, linking sites, traffic rank, Agent Citability, registration and expiry, archive and spam history, an estimated value), wants an expired or dropped domain with real link history that fits their own site, wants to watch their own domains for changes, needs help registering a name (Cloudflare, Vercel or Porkbun, which agents can drive), or wants a 301/410 redirect map from an old domain's linked URLs. Covers connecting the MCP server, choosing between lookup, pool search and directory search, vetting, hold rules per plan, paid checks, registration only after the user confirms, and expired-domain-abuse policy limits.
 ---
 
@@ -101,7 +101,7 @@ The user needs a Revised account (https://getrevised.com). Creating one is a hum
 
 Call `whoami` (MCP) or `GET /api/v1/me` (REST). It is free and returns the plan, rate limit, hold allowance, per-feature allowances and prices, credit balance and the current skill version. Trust it over this skill. Plans, as published (https://getrevised.com/pricing):
 
-- **Free**: a one-off 100-credit trial (no monthly refill), then pay as you go (top up from $10); lookups (with a daily cap), directory and auction search, and the watch list. Free sees free listings (`open` tier); no holds, no pool search, no expiring names, no My domains monitoring or webhooks. New listings appear later than on paid plans.
+- **Free**: a one-off 100-credit trial (no monthly refill), then pay as you go (top up any time); lookups (with a daily cap), directory and auction search, and the watch list. Free sees free listings (`open` tier); no holds, no pool search, no expiring names, no My domains monitoring or webhooks. New listings appear later than on paid plans.
 - **Starter**: monthly credits, every name shown, pool search, expiring names, My domains monitoring with email alerts and a webhook, a small hold allowance, new listings immediately.
 - **Business**: everything in Starter, plus a larger hold allowance with longer windows, higher rate limits, larger pool pages and the REST `since` change feed (for pipelines).
 
