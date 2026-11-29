@@ -2,7 +2,7 @@
 name: revised
 metadata:
   author: revised
-  version: "2.12.2"
+  version: "2.12.3"
 description: Look up, find, vet, monitor, register and redirect domain names with Revised (https://getrevised.com), through its MCP server (https://getrevised.com/api/mcp) or REST API. Use when a user wants what is known about a domain (backlinks, linking sites, traffic rank, Agent Citability, registration and expiry, archive and spam history, an estimated value), wants an expired or dropped domain with real link history that fits their own site, wants to watch their own domains for changes, needs help registering a name (Cloudflare, Vercel or Porkbun, which agents can drive), or wants a 301/410 redirect map from an old domain's linked URLs. Covers connecting the MCP server, choosing between lookup, pool search and directory search, vetting, hold rules per plan, paid checks, registration only after the user confirms, and expired-domain-abuse policy limits.
 ---
 
@@ -35,7 +35,7 @@ Credits are separate from the plan. Some tools spend them; everything else is fr
 | `check_email_reputation` | A lookup already includes email reputation; this is for an explicit fresh re-check. **Automatically**, with no confirm step, only for a COMPLETE report (every list we check answered, plus email health), once per domain per 24 hours. A `partial` report (a list could not be checked) and a failed check are free. Tell the person it costs credits before the first call. |
 | `lookup_domain` with `live: true` | Only with `confirm: true`. Call without `confirm` first for the estimate. |
 | `send_feedback` | Never: it is free. Offer it, and send only after the person agrees to the text. |
-| `estimate_value` | Only with `confirm: true`. |
+| `estimate_value` | Only with `confirm: true`, and only when we can put a figure on the name: a name with too little signal (`junk: true`, null figures) and a failed call cost nothing. |
 | `check_spam_history` | Only with `confirm: true`; a failed check is refunded. |
 | `run_deep_check` | Only with `confirm: true`; each section is priced separately. |
 
