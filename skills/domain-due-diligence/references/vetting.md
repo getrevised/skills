@@ -6,7 +6,7 @@ Revised leaves names that fail its safety checks (malware, phishing and scam blo
 
 Question: would a reader of the old site find the user's site a natural continuation or a relevant resource?
 
-1. Get the old site's history from the Wayback Machine (`https://web.archive.org/web/<year>/<domain>/` for several years, or the CDX list from `redirects.md`). Look at its homepage across time and its top content pages. `check_spam_history` gives a year-by-year timeline with `topics` and an `archive_url` per year, which is a quick map of where to look; it does not replace reading the pages.
+1. Get the old site's history from the Wayback Machine (`https://web.archive.org/web/<year>/<domain>/` for several years, or the Wayback CDX list at `https://web.archive.org/cdx/search/cdx?url=<domain>/*&output=json&fl=original,statuscode&filter=statuscode:200&collapse=urlkey`). Look at its homepage across time and its top content pages. `check_spam_history` gives a year-by-year timeline with `topics` and an `archive_url` per year, which is a quick map of where to look; it does not replace reading the pages.
 2. Write one line: what the old site was about, in what language, for which country.
 3. Compare with the user's brief (topic, audience, language, geography).
 
@@ -64,7 +64,7 @@ Look in the archive across all years, not just the last snapshot.
 
 ## 6. Freshness and availability
 
-- Read `availability_checked_at`. If it is more than about 48 hours old, say the name may have been registered since, and plan a registrar check (see `registration.md`).
+- Read `availability_checked_at`. If it is more than about 48 hours old, say the name may have been registered since, and plan a registrar check before buying.
 - `lookup_domain`'s `registration` section is a live registry and DNS check, a good second look before the registrar's own check.
 
 ## 7. Value (when price matters)

@@ -4,7 +4,7 @@ Revised does not sell domain names. The user pays a registrar. Cloudflare, Verce
 
 ## Before buying (any registrar)
 
-1. The candidate passed `vetting.md` and, if redirecting, the redirect map in `redirects.md` is drafted and approved.
+1. The candidate was vetted against the user's site and, if the plan is to redirect, the redirect map is drafted and approved. For more depth, `expired-domain-finder` vets names and `domain-redirect-map` builds the map.
 2. Use only a real name: one the user typed, or a disclosed listing (`name_disclosed: true`). Never give a registrar a masked `domain` string.
 3. Check availability **and price** live at the registrar. `availability_checked_at` is when Revised last looked; the name can be gone now. `lookup_domain`'s `registration` section is a live registry and DNS check, but the registrar's answer is the one that counts. Search results at a registrar can be cached; use its check or quote call.
 4. Expired names sometimes sit in redemption or pending delete. If the registrar says unavailable but the Revised stamp is recent, say so; the user may be racing another registrant. Do not suggest backorder services unless asked.
@@ -66,7 +66,7 @@ MCP flow:
 4. `buy_domain` with `domain`, `teamId`, `years` (as quoted), `expectedPrice` (the quoted `purchasePrice`), `idempotencyKey`, `autoRenew`, the full registrant `contact` (first and last name, email, phone in E.164, address, city, state, zip, two-letter country) and `confirm: true`. The order is rejected if the live price no longer matches the quote.
 5. It returns an `orderId`; `get_domain_order` shows when registration completes.
 
-Redirects: attach the domain to a Vercel project and use `vercel.json` (`references/redirects.md`). Docs: https://vercel.com/docs/domains
+Redirects: attach the domain to a Vercel project and use `vercel.json` (`domain-redirect-map` has a template). Docs: https://vercel.com/docs/domains
 
 ## Porkbun
 
@@ -87,7 +87,7 @@ Flow:
 Notes:
 
 - Purchases spend prepaid account credit (`GET /account/balance`, in cents). A top-up (`POST /account/topup`) charges the user's saved card: ask before calling it.
-- Defaults: at most $100 per API registration, and a $100 monthly API spend limit until the account holder changes it (`MONTHLY_SPEND_LIMIT_EXCEEDED`). Do not raise limits for the user.
+- Porkbun applies default per-registration and monthly API spend limits until the account holder changes them (`MONTHLY_SPEND_LIMIT_EXCEEDED`). Do not raise limits for the user.
 - The account email and phone must be verified before the first registration (`VERIFICATION_REQUIRED`).
 - Porkbun's URL forwarding forwards a whole hostname; it is not a per-URL redirect map. For a redirect map, point the nameservers at Cloudflare or the user's host (`POST /domain/updateNs`) and serve the map there.
 - Docs: https://porkbun.com/api/json/v3/documentation
@@ -111,7 +111,7 @@ Notes:
    - For Cloudflare redirect rules, records must be proxied (orange cloud); a placeholder A record such as `192.0.2.1` is fine.
 5. HTTPS: the host or Cloudflare issues the certificate. Plain http must 301 to https.
 6. Check with `dig +short <domain>` and `curl -sI https://<domain>/`.
-7. Only then deploy the redirects (see `redirects.md`).
+7. Only then deploy the redirects (`domain-redirect-map` plans them).
 
 ## Do not
 

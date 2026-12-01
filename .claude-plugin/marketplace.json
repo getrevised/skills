@@ -1,0 +1,23 @@
+{
+  "name": "revised",
+  "owner": {
+    "name": "Revised",
+    "email": "support@getrevised.com"
+  },
+  "description": "Official Revised plugins: domain intelligence for coding agents",
+  "plugins": [
+    {
+      "name": "revised",
+      "source": "./",
+      "description": "Domain intelligence for coding agents: look up any domain, find expired domains and auctions, check spam history, value and monitor names, and plan registration and redirects, through the Revised MCP server.",
+      "category": "productivity",
+      "tags": [
+        "domains",
+        "expired-domains",
+        "backlinks",
+        "seo",
+        "monitoring"
+      ]
+    }
+  ]
+}
