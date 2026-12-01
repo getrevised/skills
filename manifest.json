@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "repository": "getrevised/skills",
+  "skills": [
+    {
+      "name": "backlink-check",
+      "version": "0.1.0",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "067af1fc3df4773a15bcc6c295bfeb9da3c419cfe8d2f0b812d96b47f44682c1",
+          "size": 3647
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "ee33f2d53a9d1b4941bd06e7c99ca84e022433ddcfc4d228c1a89ae7ee57a493",
+          "size": 7324
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "6e769497fc882c695dc98aaa4205d461e4474044f1b63b51a5fddbf772cae658",
+          "size": 208
+        }
+      ]
+    },
+    {
+      "name": "domain-monitor",
+      "version": "0.1.0",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "3fca72ebb2d655e62154eea0b886ceb67ccd3948d6b26fcb5aa745dc1f2ba97d",
+          "size": 3475
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "6f01c27e3c0516f01d7182e7a916ad3f135077c1531f0cda3970f8934c53606d",
+          "size": 7881
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "ca45c6d18985eeec85da1e3da9c9a960014885d859992e0b03d6395839ba8a06",
+          "size": 217
+        },
+        {
+          "path": "references/verify-webhook.md",
+          "sha256": "fdbbe6a78423aaee524ffc5e9ecd1910fe7aafafd7694a7e1808ea8d8beb2bcc",
+          "size": 2152
+        }
+      ]
+    },
+    {
+      "name": "email-deliverability-check",
+      "version": "0.1.0",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "d1685e3287b96c8c72eed8a6e81b063f0140863538267a5adfbe5d818964edab",
+          "size": 3566
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "ee16bf55d7110819fd77b31ab67037a257a43bf39f4ed4d63ecd7b87ed14e87f",
+          "size": 7896
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "1a397b0f1bb2369d5d8aa539c37698dc6e6fbab4d07fe94640579e3439858583",
+          "size": 230
+        }
+      ]
+    },
+    {
+      "name": "revised",
+      "version": "2.12.3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "228a03f28444d7de551083360ef811c5242f4b27e7fb81a7b33bd01572a6396b",
+          "size": 29856
+        },
+        {
+          "path": "assets/icon-large.png",
+          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
+          "size": 12521
+        },
+        {
+          "path": "assets/icon-small.svg",
+          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
+          "size": 162
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "d9316e30d2f68e27dc763b186037bb6199e6ff6af70d13d7d004cef69e0dc08d",
+          "size": 993
+        },
+        {
+          "path": "references/mcp-and-api.md",
+          "sha256": "3d5b2a9c2f93c53aaeb218f48be02de34898b74c2945d7d92d1b72211d765e8a",
+          "size": 43805
+        },
+        {
+          "path": "references/policy.md",
+          "sha256": "f5cb87ae677a4e53fc1593132eacff912cc9ad9aa71e5849655a4a9036f374e8",
+          "size": 4390
+        },
+        {
+          "path": "references/redirects.md",
+          "sha256": "2ecdb6a4f8fe7fa7c88d44982cf3ba21e0f8e0c6a4d8588579cc9a3eb239dd12",
+          "size": 6533
+        },
+        {
+          "path": "references/registration.md",
+          "sha256": "130061aba071ac8efecfd9aa7cc31cc3f470150ace9ffb4a99b090130b2a07d5",
+          "size": 9075
+        },
+        {
+          "path": "references/vetting.md",
+          "sha256": "0f90a59b00c121df79e7aa71fb88fcc08e0838cf0967334c7fb17c1ae7a09ed9",
+          "size": 7289
+        }
+      ]
+    }
+  ]
+}
