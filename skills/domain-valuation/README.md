@@ -16,7 +16,7 @@
 - How much is my domain worth?
 - Run a domain valuation on example.com
 - Domain name value estimator
-- Free domain valuation
+- What does a domain valuation cost, and when is it free?
 - What range might this domain sell for?
 - What does a domain valuation range mean?
 - Is this expired domain worth what the estimate says?

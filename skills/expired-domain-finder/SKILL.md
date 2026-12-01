@@ -20,7 +20,7 @@ This skill drives the Revised MCP server. If tools such as `whoami` and `lookup_
 - Codex: `codex mcp add revised --url https://getrevised.com/api/mcp && codex mcp login revised`.
 - Other clients: https://getrevised.com/docs/agent-setup. Scripts and CI can use the REST API with a key: https://getrevised.com/docs/api/introduction.
 
-Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. If it also returns a `skills` list, find this skill's name there: when its `latest_version` is newer than this skill's `metadata.version`, tell the person to run `npx skills update`, then carry on. (`skill.latest_version` is the core `revised` skill's version; do not compare this skill against it.) Use only the tools the server lists.
+Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. `whoami` reports the latest version of the core `revised` skill only (`skill.latest_version`), not of this one, so do not compare this skill against it. If the person asks whether their skills are current, suggest `npx skills update`. Use only the tools the server lists.
 
 **Credits.** Read every price from `whoami` or the tool's own reply; never type one from memory. Plans: https://getrevised.com/pricing.
 
@@ -56,7 +56,7 @@ Searching is free. Filter structurally; free text does not match real domain nam
 
 1. `search_domains` with `category`, `tld` and metric floors (`min_revised_score`, `min_age_years`, `min_linked_from`, `min_citability` as relevant). Floors drop rows where the metric is null, so read `total`, not just `count`.
 2. Use the default `summary` rows first. Rank on referring domains, Revised Score, age, Agent Citability and linked-from count. Prefer `referring_domains_exact`, `revised_score_exact` and `age_years` over bands; a band is a range, never average two.
-3. If `truncated`, narrow the filters first. Otherwise pass `next_cursor` back as `cursor`, with the same filters and sort, until it is null.
+3. If `total` is large, narrow the filters first. To read on, pass `next_cursor` back as `cursor`, with the same filters and sort, until it is null.
 4. Take `get_domain` (by `id`) only on the handful of survivors.
 5. On a paid plan, `search_pool` reaches names outside the directory by raw metrics (`min_referring_domains`, `max_traffic_rank`, `first_seen_after`, `available`). Pool rows carry no score, category or curation, so vet them harder. A name in the pool is not a directory listing.
 6. A row with `name_disclosed: false` carries a masked `domain`. Show a mask to the person; never give it to a registrar.

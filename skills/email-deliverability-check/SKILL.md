@@ -20,7 +20,7 @@ This skill drives the Revised MCP server. If tools such as `whoami` and `lookup_
 - Codex: `codex mcp add revised --url https://getrevised.com/api/mcp && codex mcp login revised`.
 - Other clients: https://getrevised.com/docs/agent-setup. Scripts and CI can use the REST API with a key: https://getrevised.com/docs/api/introduction.
 
-Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. If it also returns a `skills` list, find this skill's name there: when its `latest_version` is newer than this skill's `metadata.version`, tell the person to run `npx skills update`, then carry on. (`skill.latest_version` is the core `revised` skill's version; do not compare this skill against it.) Use only the tools the server lists.
+Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. `whoami` reports the latest version of the core `revised` skill only (`skill.latest_version`), not of this one, so do not compare this skill against it. If the person asks whether their skills are current, suggest `npx skills update`. Use only the tools the server lists.
 
 **Credits.** Read every price from `whoami` or the tool's own reply; never type one from memory. Plans: https://getrevised.com/pricing.
 
@@ -33,7 +33,7 @@ This skill's tools:
 
 1. **Name the domain.** One registrable name such as `example.com`, the domain the mail is sent from. Tell the person the check costs credits, then call `check_email_reputation` with `domain`. If a `lookup_domain` for this name already ran, read its `email_reputation` instead: `status` is `ok` (with `report` and `listed`, the lists flagging the domain itself), `pending` (call `lookup_domain` again with `poll` set to the handle) or `failed`.
 2. **Read `report`.**
-   - `status`: `ok` or `partial`. On `partial`, name the list that could not be checked, say the retry is free, and offer it.
+   - `status`: `ok` or `partial`. On `partial`, name the list that could not be checked and say this report was not charged. A retry that comes back complete is charged automatically, so say that before offering it.
    - `lists_checked`: always say which lists were queried. A result speaks only for those lists.
    - `results`: per list and target, `state` is `listed`, `clean` or `error`. A `listed` entry carries `reasons`: pass them on word for word.
    - `errored_lists` and `unavailable_lists`: lists that could NOT be checked. Never call them clean.

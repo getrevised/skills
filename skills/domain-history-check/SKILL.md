@@ -20,7 +20,7 @@ This skill drives the Revised MCP server. If tools such as `whoami` and `lookup_
 - Codex: `codex mcp add revised --url https://getrevised.com/api/mcp && codex mcp login revised`.
 - Other clients: https://getrevised.com/docs/agent-setup. Scripts and CI can use the REST API with a key: https://getrevised.com/docs/api/introduction.
 
-Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. If it also returns a `skills` list, find this skill's name there: when its `latest_version` is newer than this skill's `metadata.version`, tell the person to run `npx skills update`, then carry on. (`skill.latest_version` is the core `revised` skill's version; do not compare this skill against it.) Use only the tools the server lists.
+Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. `whoami` reports the latest version of the core `revised` skill only (`skill.latest_version`), not of this one, so do not compare this skill against it. If the person asks whether their skills are current, suggest `npx skills update`. Use only the tools the server lists.
 
 **Credits.** Read every price from `whoami` or the tool's own reply; never type one from memory. Plans: https://getrevised.com/pricing.
 
@@ -36,10 +36,10 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 4. **Read the whole result**, not only the code:
    - `verdict.code`: `clean` (no spam found in the captured years), `content_changed_hands` (read the archive either side of the change), `spam_history`, `restricted_history` (each year's `restricted` entry names what), `no_history` or `inconclusive` (not enough to say).
    - `verdict.summary` and `reasons`, each with the years it applies to.
-   - `coverage`: which years were captured and how many pages were sampled. Few years means little evidence; say so.
+   - `coverage`: which years were captured and how many pages were sampled. Read `archive_access` first: if `hidden_years` is above 0, a short timeline is the plan's limit on visible years, not a thin archive; say that. Otherwise few years means little evidence; say so.
    - `timeline`: one entry per captured year with `state`, `spam_signal`, `restricted`, `topics`, `confidence` and an `archive_url`. `flips` mark where it changed.
    - `caveats`: always pass them on with the verdict.
-5. **Look at the archive.** Open the `archive_url` for the years the reasons and flips point to and read the pages. The verdict points you at where to look; it does not replace reading them.
+5. **Look at the archive.** Replay links depend on the plan: when `archive_access.replay_links` is false, `archive_url` is empty, so say the archived pages could not be opened and never claim you read them. When it is set, open the `archive_url` for the years the reasons and flips point to and read the pages. The verdict points you at where to look; it does not replace reading them.
 6. **Report** in this order: verdict, years of evidence, the years that matter and why, caveats, what the check cannot see.
 
 ## Archive facts without the paid check

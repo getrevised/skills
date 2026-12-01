@@ -20,7 +20,7 @@ This skill drives the Revised MCP server. If tools such as `whoami` and `lookup_
 - Codex: `codex mcp add revised --url https://getrevised.com/api/mcp && codex mcp login revised`.
 - Other clients: https://getrevised.com/docs/agent-setup. Scripts and CI can use the REST API with a key: https://getrevised.com/docs/api/introduction.
 
-Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. If it also returns a `skills` list, find this skill's name there: when its `latest_version` is newer than this skill's `metadata.version`, tell the person to run `npx skills update`, then carry on. (`skill.latest_version` is the core `revised` skill's version; do not compare this skill against it.) Use only the tools the server lists.
+Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. `whoami` reports the latest version of the core `revised` skill only (`skill.latest_version`), not of this one, so do not compare this skill against it. If the person asks whether their skills are current, suggest `npx skills update`. Use only the tools the server lists.
 
 **Credits.** Read every price from `whoami` or the tool's own reply; never type one from memory. Plans: https://getrevised.com/pricing.
 
@@ -31,7 +31,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 1. **Name.** Take one domain such as `example.com`. `https://` and `www.` are stripped and a subdomain is reduced to its registrable name. An IP address, path, port or query is refused with `INVALID_ARGUMENT`.
 2. **Ask first.** Call `estimate_value` with `domain` and no `confirm`. It spends nothing and answers `status: "confirmation_required"` with the price. Show it and wait for a yes.
-3. **Run it.** Call again with `confirm: true`. Optionally add `idempotency_key` (8 to 120 characters: letters, digits and `. _ : -`) so a retry after a timeout is charged once. The call takes 4 to 8 seconds; on REST set a client timeout of 20 seconds or more.
+3. **Run it.** Call again with `confirm: true`. Optionally add `idempotency_key` (8 to 120 characters: letters, digits and `. _ : -`) so a retry after a timeout is charged once. The call takes 4 to 8 seconds; allow for that before treating it as failed.
 4. **Read the reply.** `low_usd` (10th percentile), `estimate_usd` (the aftermarket point estimate), `high_usd` (90th percentile), `model_version` and `note`, in whole US dollars.
    - **Lead with the range**: "a range, not a price", low to high, then the point estimate as a secondary figure.
    - If the name has dropped or expired, say that `estimate_usd` runs high for those names, which usually sell near `low_usd`.

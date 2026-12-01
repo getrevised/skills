@@ -20,7 +20,7 @@ This skill drives the Revised MCP server. If tools such as `whoami` and `lookup_
 - Codex: `codex mcp add revised --url https://getrevised.com/api/mcp && codex mcp login revised`.
 - Other clients: https://getrevised.com/docs/agent-setup. Scripts and CI can use the REST API with a key: https://getrevised.com/docs/api/introduction.
 
-Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. If it also returns a `skills` list, find this skill's name there: when its `latest_version` is newer than this skill's `metadata.version`, tell the person to run `npx skills update`, then carry on. (`skill.latest_version` is the core `revised` skill's version; do not compare this skill against it.) Use only the tools the server lists.
+Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. `whoami` reports the latest version of the core `revised` skill only (`skill.latest_version`), not of this one, so do not compare this skill against it. If the person asks whether their skills are current, suggest `npx skills update`. Use only the tools the server lists.
 
 **Credits.** Read every price from `whoami` or the tool's own reply; never type one from memory. Plans: https://getrevised.com/pricing.
 
@@ -32,14 +32,14 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 1. **Name.** Take one registrable domain such as `example.com`. A subdomain is reduced to its registrable name; a path, port, query or IP address is refused with `INVALID_ARGUMENT`.
 2. **Tell, then look up.** Say a lookup spends credits, then call `lookup_domain` with `domain`. The stored record comes back at once. Note `credits_spent` and `balance` in the reply.
-3. **Read `coverage` first.** It lists the sections `held`, `not_held` and `pending`. `thin` means registration is the only section held. `suggest_live` means most sections are missing and a live fill would help (step 5).
+3. **Read `coverage` first.** It lists the sections `held`, `not_held` and `pending`. `thin` means every section except registration is not held. `suggest_live` means most sections are missing and a live fill would help (step 5).
 4. **Read each section** under `record`. Each is `held` with an `as_of` date, `not_held` with a reason, or `pending`:
    - `registration`: a live registry and DNS check. `availability`, `registered_at`, `expires_at`, `days_until_expiry`, `registrar`, `statuses`, `checked_at`. This answers "when does it expire".
    - `links`: quote `totals` (`backlinks`, `referring_domains`, `referring_main_domains`, `referring_pages`, with `source` and `as_of`) for headline numbers. `linking_sites` is a sample, not the whole list.
    - `traffic`: a Chrome top-1M band (1000 means top 1k). A name that was never on the list is `not_held`, not zero traffic.
    - `citability`: Agent Citability `score`, `label` and `basis`. A score that rests on named `seed_links` is stronger evidence than one from link-graph position alone.
    - `archive`: first and last capture year and the capture count. `technology`: what the homepage uses. `valuation`: `low_usd` and `high_usd`, a range.
-   - `history`: a spam-history verdict, only after a live lookup (step 5). For the full timeline, `domain-history-check`.
+   - `history`: a spam-history verdict, held when this account has a recent verdict for the name or after a live lookup (step 5); otherwise `not_held` (`never_checked`). For the full timeline, `domain-history-check`.
    - `email_reputation` (beside `record`): `ok` with a `report`, `pending` (poll), or `failed` (the lookup is unaffected). Read `lists_checked`; a list in `errored_lists` or `unavailable_lists` was not checked, never call it clean.
 5. **Fill the gaps (optional).** If sections the person needs are `not_held` or stale, call `lookup_domain` with `live: true` and no `confirm`. It spends nothing and returns `live.estimate` per section and in total. Show it. Only after a yes call again with `live: true, confirm: true`. Sections come back `pending` with `poll: {handle, after_ms}`: wait `after_ms`, then call with the same `domain` and `poll` set to the handle. A poll spends nothing. The `history` handle starts with `hv_` and its poll returns only `history` and `technology`, so keep polling the other handles. A section refused for `daily_limit_reached`, `spend_cap_reached`, `not_enough_credits` or `source_unavailable` stays refused: say so and do not loop.
 6. **Report** what is held, what is not, and the `as_of` dates. Lead with the registration facts if the person asked about expiry.
