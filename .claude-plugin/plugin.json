@@ -19,5 +19,7 @@
     "domain-monitoring",
     "seo",
     "mcp"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://getrevised.com/privacy"
 }

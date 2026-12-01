@@ -20,7 +20,7 @@ This skill drives the Revised MCP server. If tools such as `whoami` and `lookup_
 - Codex: `codex mcp add revised --url https://getrevised.com/api/mcp && codex mcp login revised`.
 - Other clients: https://getrevised.com/docs/agent-setup. Scripts and CI can use the REST API with a key: https://getrevised.com/docs/api/introduction.
 
-Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance, what each feature costs for this account, and `skill.latest_version`. If this skill's `metadata.version` is older, tell the person to run `npx skills update`, then carry on. Use only the tools the server lists.
+Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` once: it returns the plan, the credit balance and what each feature costs for this account. If it also returns a `skills` list, find this skill's name there: when its `latest_version` is newer than this skill's `metadata.version`, tell the person to run `npx skills update`, then carry on. (`skill.latest_version` is the core `revised` skill's version; do not compare this skill against it.) Use only the tools the server lists.
 
 **Credits.** Read every price from `whoami` or the tool's own reply; never type one from memory. Plans: https://getrevised.com/pricing.
 

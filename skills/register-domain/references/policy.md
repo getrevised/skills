@@ -39,7 +39,7 @@ When refusing, be brief and constructive: "I won't build this plan, because it r
 ## Things you must not say
 
 - That any redirect, domain or metric will improve rankings, traffic, authority or revenue.
-- That a domain is "safe", "penalty-free", "clean" or "vetted" (see `vetting.md`).
+- That a domain is "safe", "penalty-free", "clean" or "vetted" (the vetting steps in the `expired-domain-finder` skill explain why).
 - That Revised or any tool guarantees compliance. Compliance is about how the user uses the domain.
 
 ## Checklist before handing over a plan
