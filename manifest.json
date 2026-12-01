@@ -404,8 +404,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "9b1f4fbd56ef1771e4c908d61f90bb2fe3180cb47c46c64411efd5b2af2fe253",
-          "size": 13091
+          "sha256": "60f0bad9c38856817929ed446f3862df2b79ca5f6a8f2c085222ecd94bc54b08",
+          "size": 13169
         },
         {
           "path": "agents/openai.yaml",
@@ -424,8 +424,8 @@
         },
         {
           "path": "references/mcp-and-api.md",
-          "sha256": "337292da056b5f6b286c32f27409bfab6e8ed33194736b530a983b5467ae324a",
-          "size": 44049
+          "sha256": "4836516a781f097154f55081b843187bef6f4813704527081344e3841fae8839",
+          "size": 44111
         },
         {
           "path": "references/policy.md",

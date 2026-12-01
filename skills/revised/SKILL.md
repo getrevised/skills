@@ -40,7 +40,7 @@ How each tool spends:
 
 ## Keep this skill current
 
-`whoami` returns `skill.latest_version` with the `install` and `update` commands. Compare it with `metadata.version` above once per session, right after `whoami`. If it is older, tell the person to run `npx skills update`. Do not run the update without asking.
+`whoami` returns `skill.latest_version` with the `install` and `update` commands. Once per session, right after `whoami`: if your installed version (`metadata.version` above) is older than `skill.latest_version`, tell the person to run `npx skills update`. If yours is the same or newer, say nothing. Do not run the update without asking.
 
 ## Policy guardrail
 
