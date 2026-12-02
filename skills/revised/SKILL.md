@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Revised
@@ -28,6 +28,7 @@ How each tool spends:
 
 - **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `lookup_domain` (once per name per 24 hours; repeats free), `check_availability` (per answered name; `unknown` and `rejected` are free), `check_email_reputation` (complete report only; once per domain per 24 hours; partial and failed are free).
 - **Confirm-gated** (call without `confirm`, show the returned price, call again with `confirm: true` only after a yes in this conversation): `lookup_domain` with `live: true`, `estimate_value` (a name with too little signal returns no figure and costs nothing), `check_spam_history` (a failed check is refunded), `run_deep_check` (priced by section).
+- **Automatic per site returned, no confirm step** (say the price and the most a request can spend, and wait for a yes, before the first page and before any large page): `search_by_technology`. `get_tech_stack` adds no charge beyond the lookup.
 - **Free:** everything else. On `INSUFFICIENT_CREDITS` (nothing spent) or `low_balance: true`, give the person the reply's `action_url` verbatim and say what it is for. You cannot top up or upgrade for them.
 
 ## Connect notes
@@ -63,6 +64,7 @@ Google's spam policies name expired domain abuse: using an expired domain mainly
 | Keep a listing from other accounts while deciding | `hold_domain`, `extend_hold`, `release_hold`, `list_holds` |
 | Live or ended auctions, and names about to drop | `search_auctions`, `get_auction`, `search_expiring` (only when the server lists them) |
 | Keep an eye on a listing or auction | `watch_listing`, `unwatch_listing`, `list_watched` |
+| What a site is built with (CMS, hosting, CDN, scripts), or sites running a technology | `get_tech_stack`; `search_by_technology` (priced per site returned: say the price and row count first) |
 | Which crawlers a site's robots.txt lets in | `check_ai_access` (free; only when the server lists it) |
 | Watch their own domains, alerts and webhooks | `add_my_domains`, `list_my_domains`, `get_my_domain`, `update_my_domain`, `remove_my_domains`, `list_my_domain_changes`, `get_my_domain_alerts`, `set_my_domain_alerts`, `get_my_domain_webhook`, `set_my_domain_webhook`, `test_my_domain_webhook`, `list_my_domain_webhook_deliveries` |
 | Tell Revised something is wrong or missing | `send_feedback` (free; offer first) |
@@ -78,6 +80,7 @@ Each companion runs on its own once installed. When a request matches one that i
 |---|---|---|
 | `expired-domain-finder` | Find, vet and shortlist expired domains for a site | `npx skills add getrevised/skills --skill expired-domain-finder` |
 | `domain-auctions` | Search live and ended auctions and names about to drop | `npx skills add getrevised/skills --skill domain-auctions` |
+| `tech-stack-lookup` | What a site is built with, or find sites by technology, with the cost first | `npx skills add getrevised/skills --skill tech-stack-lookup` |
 | `domain-lookup` | Read everything Revised holds on one domain | `npx skills add getrevised/skills --skill domain-lookup` |
 | `domain-history-check` | Screen a domain's archived past for spam | `npx skills add getrevised/skills --skill domain-history-check` |
 | `domain-valuation` | A value range for a name | `npx skills add getrevised/skills --skill domain-valuation` |
@@ -119,7 +122,7 @@ Stop when the server is connected and `whoami` has been read, and the person's q
 
 ## Hand off
 
-For depth: `expired-domain-finder`, `domain-lookup`, `domain-due-diligence`, `domain-auctions`, `register-domain`, `domain-redirect-map`, `domain-monitor`.
+For depth: `expired-domain-finder`, `tech-stack-lookup`, `domain-lookup`, `domain-due-diligence`, `domain-auctions`, `register-domain`, `domain-redirect-map`, `domain-monitor`.
 
 ## References
 

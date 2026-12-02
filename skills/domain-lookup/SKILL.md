@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Domain lookup
@@ -64,4 +64,4 @@ Stop when the person has the sections they asked about with their dates, each ga
 
 ## Hand off
 
-Spam history by year: `domain-history-check`. A value range: `domain-valuation`. Expired and auction names: `expired-domain-finder`, `domain-auctions`.
+Full technology stack, or sites by technology: `tech-stack-lookup`. Spam history by year: `domain-history-check`. A value range: `domain-valuation`. Expired and auction names: `expired-domain-finder`, `domain-auctions`.

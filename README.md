@@ -18,6 +18,7 @@ This repo is the one home of the Revised agent skills and agent plugins. Every i
 | [`expired-domain-finder`](skills/expired-domain-finder/SKILL.md) | Find expired domains with backlinks and history, vet them, hold one, and plan registration | `npx skills add getrevised/skills --skill expired-domain-finder` |
 | [`domain-auctions`](skills/domain-auctions/SKILL.md) | Search live and ended domain auctions and names about to drop; the bid happens on the auction marketplace | `npx skills add getrevised/skills --skill domain-auctions` |
 | [`domain-lookup`](skills/domain-lookup/SKILL.md) | Look up any domain: links, traffic rank, registration and expiry, archive history, Agent Citability | `npx skills add getrevised/skills --skill domain-lookup` |
+| [`tech-stack-lookup`](skills/tech-stack-lookup/SKILL.md) | What a site is built with (CMS, hosting, CDN, bot protection, scripts), or find sites by technology; says the cost first | `npx skills add getrevised/skills --skill tech-stack-lookup` |
 | [`domain-history-check`](skills/domain-history-check/SKILL.md) | Check what a domain used to be and whether its past includes spam | `npx skills add getrevised/skills --skill domain-history-check` |
 | [`domain-valuation`](skills/domain-valuation/SKILL.md) | A value range for a name, never a price or an appraisal | `npx skills add getrevised/skills --skill domain-valuation` |
 | [`backlink-check`](skills/backlink-check/SKILL.md) | Backlinks, referring domains and anchors for any domain, with patterns that look unnatural | `npx skills add getrevised/skills --skill backlink-check` |
@@ -111,6 +112,10 @@ Find expired domains in the cooking niche that still have backlinks
 
 ```
 Look up example.com: links, traffic rank, when it expires
+```
+
+```
+Find sites running WordPress but not Cloudflare in the top 10,000, and tell me the cost first
 ```
 
 ```
