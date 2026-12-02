@@ -25,6 +25,8 @@ Use MCP for a handful of names or a shortlist. Use REST for a pass over the whol
 | `check_email_reputation` | `GET /domains/{name}/email-reputation` | all | **spends credits automatically**, only for a complete report, once per name per 24 hours; a `partial` report and a failed check are free |
 | `send_feedback` | `POST /feedback` | all | free |
 | `search_pool` | `GET /pool` | Starter, Business | free |
+| `search_by_technology` | see the OpenAPI document | all | **spends credits automatically**, per website returned, as each page is returned; the same page again inside the window is free |
+| `get_tech_stack` | see the OpenAPI document | all | no charge beyond the lookup; free for a name looked up in the last 24 hours |
 | `search_auctions` | `GET /auctions` | all; row caps per plan | free (0 credits) |
 | `search_expiring` | `GET /expiring` | Starter, Business; page size per plan | free (0 credits) |
 | `get_auction` | `GET /auctions/{id}` | all; counts as one row | free (0 credits) |
@@ -149,6 +151,15 @@ Starter and Business; Free gets `POOL_REQUIRES_PAID` (REST: 402 `upgrade_require
 - Errors: `POOL_STALE` (the pool has not been rebuilt for over a day; retry later), `TOO_BROAD` (timed out; add a `tld` or a tighter floor), `RATE_LIMITED`.
 
 A name in the pool is not thereby a directory listing.
+
+## search_by_technology and get_tech_stack
+
+Find sites by what they run, and read one site's stack. Only sites Revised knows through a source other than someone looking them up are searchable.
+
+- `search_by_technology` filters (AND): `all_of`, `none_of` (product ids such as `product:wordpress`, up to 10 each), `category` (integer id), `hosting_provider`, `third_party_host` (exact), `cdn`, `waf` (product key), `hosting_country` (two letters, where the server IP is), `rank_min`, `rank_max` (Tranco), `sort` (`rank` default, or `last_seen`), `page` (from 1), `page_size` (1 to 100, default 25).
+- Rows: `domain`, `matched` (`product_key`, `name`, `icon_key`), `hosted_in`, `rank`, `first_seen`, `last_updated`. Reply: `matches` (to 1,000, `matches_capped`), `credits_spent`, `free_view`, `balance`, and `capped: true` when the balance cut the page.
+- Spend is per site returned with no confirm step: state the price and row count first. `INSUFFICIENT_CREDITS` returns nothing.
+- `get_tech_stack` takes `domain`. Reply: `state` (`ready`, `empty`, `detecting` to call again, `unavailable`), products with `first_seen` and `last_seen`, `third_party`, `hosting` (host, CDN, WAF), `events` (`added`, `dropped`), `refreshing`. Never read `detecting` as none. `lookup_domain` also carries a `technology` section.
 
 ## search_expiring
 

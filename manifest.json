@@ -143,7 +143,7 @@
     },
     {
       "name": "domain-lookup",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -152,8 +152,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "fa10b23455fc36ce8387f954f4a7b9d885338a3fa193003649aa6e79ac6e6edc",
-          "size": 7184
+          "sha256": "4ad31182367d0e0b8f3072fdecbb5866f4cf79a6f4192824567f9abfdcf4a642",
+          "size": 7252
         },
         {
           "path": "agents/openai.yaml",
@@ -395,7 +395,7 @@
     },
     {
       "name": "revised",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "files": [
         {
           "path": "README.md",
@@ -404,8 +404,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "60f0bad9c38856817929ed446f3862df2b79ca5f6a8f2c085222ecd94bc54b08",
-          "size": 13169
+          "sha256": "01c5380aa323563b22521ec5dea963cb0b760590015c9edc03da65652fe138a2",
+          "size": 13795
         },
         {
           "path": "agents/openai.yaml",
@@ -424,13 +424,44 @@
         },
         {
           "path": "references/mcp-and-api.md",
-          "sha256": "4836516a781f097154f55081b843187bef6f4813704527081344e3841fae8839",
-          "size": 44111
+          "sha256": "2a0f9bb996e16c5a4e83def93e74d7a693748f8e0b7f6aa8cb51189dafc5adb4",
+          "size": 45742
         },
         {
           "path": "references/policy.md",
           "sha256": "e0368e8f30dc754190896dde0e387b4a0d429106b725cf4480ef19856084de7f",
           "size": 4440
+        }
+      ]
+    },
+    {
+      "name": "tech-stack-lookup",
+      "version": "0.1.0",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "7fea808dd0e45383ea23cc6e8042a5275ef39630cc7a4dffbe9654b883d09435",
+          "size": 3551
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "c387de0e4f0ae3429e46a3699208c6555c380f4d85df6db8f378200d50c369e5",
+          "size": 8112
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "2158c081bbb77e28852360a2b82f5c5aa23b1d31f874c56e0685f98970d1433e",
+          "size": 220
+        },
+        {
+          "path": "assets/icon-large.png",
+          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
+          "size": 12521
+        },
+        {
+          "path": "assets/icon-small.svg",
+          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
+          "size": 162
         }
       ]
     }

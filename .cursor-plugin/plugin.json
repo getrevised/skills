@@ -1,8 +1,8 @@
 {
   "name": "revised",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "displayName": "Revised",
-  "description": "Domain intelligence for coding agents: look up any domain, find expired domains and auctions, check spam history, value and monitor names, and plan registration and redirects, through the Revised MCP server.",
+  "description": "Domain intelligence for coding agents: look up any domain, find expired domains and auctions, find sites by technology, check spam history, value and monitor names, and plan registration and redirects, through the Revised MCP server.",
   "author": {
     "name": "Revised"
   },

@@ -25,6 +25,7 @@
         "domain-history-check",
         "domain-valuation",
         "backlink-check",
+        "tech-stack-lookup",
         "email-deliverability-check",
         "domain-due-diligence"
       ]
