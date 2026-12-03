@@ -1,0 +1,43 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Connect Revised and pick the right tool.",
+      "skills": [
+        "revised"
+      ]
+    },
+    {
+      "title": "Find a domain",
+      "description": "Expired domains and live auctions.",
+      "skills": [
+        "expired-domain-finder",
+        "domain-auctions"
+      ]
+    },
+    {
+      "title": "Check a domain",
+      "description": "Lookup, history, value, backlinks, email and a buy or walk-away call.",
+      "skills": [
+        "domain-lookup",
+        "domain-history-check",
+        "domain-valuation",
+        "backlink-check",
+        "tech-stack-lookup",
+        "email-deliverability-check",
+        "domain-due-diligence"
+      ]
+    },
+    {
+      "title": "Use and keep a domain",
+      "description": "Register, redirect and monitor names.",
+      "skills": [
+        "register-domain",
+        "domain-redirect-map",
+        "domain-monitor"
+      ]
+    }
+  ]
+}

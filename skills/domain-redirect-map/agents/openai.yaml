@@ -1,0 +1,6 @@
+interface:
+  display_name: "Revised: domain-redirect-map"
+  short_description: "Map old URLs to 301 or 410"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#764EC7"

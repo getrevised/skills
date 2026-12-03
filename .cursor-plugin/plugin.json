@@ -1,0 +1,24 @@
+{
+  "name": "revised",
+  "version": "3.1.0",
+  "displayName": "Revised",
+  "description": "Domain intelligence for coding agents: look up any domain, find expired domains and auctions, find sites by technology, check spam history, value and monitor names, and plan registration and redirects, through the Revised MCP server.",
+  "author": {
+    "name": "Revised"
+  },
+  "publisher": "revised",
+  "homepage": "https://getrevised.com",
+  "repository": "https://github.com/getrevised/skills",
+  "license": "MIT",
+  "keywords": [
+    "domains",
+    "expired-domains",
+    "backlinks",
+    "domain-lookup",
+    "domain-monitoring",
+    "seo",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.cursor-plugin/mcp.json"
+}
