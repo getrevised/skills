@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Expired Domain Finder
@@ -26,8 +26,8 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 How this skill's tools spend:
 
-- **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `lookup_domain` (once per name per 24 hours; repeats free), `check_availability` (per answered name; `unknown` and `rejected` are free).
-- **Confirm-gated** (call without `confirm`, show the returned price, call again with `confirm: true` only after a yes in this conversation): `check_spam_history` (a failed check is refunded), `estimate_value` (a name with too little signal returns no figure and costs nothing), `lookup_domain` with `live: true`, and `run_deep_check` if used (priced by section).
+- **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `lookup_domain` (one price; the same account repeating it within 24 hours is not charged again, a refresh is), `check_availability` (per answered name; `unknown` and `rejected` are free).
+- **Confirm-gated** (call without `confirm`, show the returned price, call again with `confirm: true` only after a yes in this conversation): `check_spam_history` (a failed check is refunded), `estimate_value` (a name with too little signal returns no figure and costs nothing), and `run_deep_check` if used (priced by section).
 - **Free:** `whoami`, `list_categories`, `search_domains`, `search_pool`, `get_domain`, the hold tools. On `INSUFFICIENT_CREDITS` (nothing spent) or `low_balance: true`, give the person the reply's `action_url` verbatim.
 
 ## Policy guardrail
@@ -65,11 +65,11 @@ Searching is free. Filter structurally; free text does not match real domain nam
 
 Apply `references/vetting.md` strictly and record each check. In short:
 
-1. **Topical match** between what the old site was (archive) and the person's site. This is the gate; a listing's category is a starting point, not a verdict.
-2. **History screen:** `check_spam_history` (confirm first) gives a verdict, reasons by year, a timeline and `caveats`. If it returns an `id`, poll `get_spam_history_check`. It is a screen from archived snapshots, not proof: pass on the caveats, and never read `no_history` or thin coverage as clean.
+1. **Topical match** between what the old site was (Revised history) and the person's site. This is the gate; a listing's category is a starting point, not a verdict.
+2. **History screen:** `check_spam_history` (confirm first) gives a verdict, reasons by year, a timeline and `caveats`. If it returns an `id`, poll `get_spam_history_check`. It is a screen from Revised history, not proof: pass on the caveats, and never read `no_history` or thin coverage as clean.
 3. **Linkers:** read `linked_from`, `agent_citability` (`basis` `seed_links` is stronger than `link_graph`) and the `links` section of `lookup_domain`. Are the linking sites relevant, real and editorial?
 4. **Red flags:** spam, adult, pharma or gambling history, long parked stretches, doorway content, a different language or country, a brand in the name.
-5. **Freshness:** `availability_checked_at` is a stamp, not a live check. `lookup_domain`'s `registration` section is a live registry and DNS check; `check_availability` with `names` asks the registry.
+5. **Freshness:** `availability_checked_at` is a stamp, not a fresh check. `lookup_domain`'s `registration` section is a registry and DNS check; `check_availability` with `names` asks the registry.
 6. **Value, if price matters:** `estimate_value` (confirm first). Lead with `low_usd` to `high_usd`; a `junk: true` answer means no estimate, never zero.
 
 Present each survivor as: name, why it matches, what links in, risks, what you could not verify. Never call anything "vetted" or "safe".
@@ -93,7 +93,7 @@ Present each survivor as: name, why it matches, what links in, risks, what you c
 
 Build the map from the old site's real URLs before any redirect exists:
 
-1. List live old URLs: `https://web.archive.org/cdx/search/cdx?url=<domain>/*&output=json&fl=original,statuscode&filter=statuscode:200&collapse=urlkey`
+1. List the old URLs from the backlinks deep check (`run_deep_check`, priced: ask first) and the person's own records of the old site (old sitemap, analytics, Search Console, logs). Revised does not return a full URL list for a name; say so if the sources are thin.
 2. Keep content pages that plausibly had links. Map each to the closest genuinely relevant page on the person's site with a **301**.
 3. Return **410** for old URLs with no relevant counterpart.
 4. Never blanket-redirect everything to the homepage. If few old URLs have an honest counterpart, say the domain is not a topical fit and drop it.

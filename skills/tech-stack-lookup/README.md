@@ -4,7 +4,7 @@
 
 ## What it does
 - Reads one site's stack with `get_tech_stack`: products, categories, first and last seen, hosting, CDN, WAF, third-party hosts and the history of added and dropped technologies.
-- Finds sites with `search_by_technology`: products to include or exclude, category, hosting provider and country, CDN, WAF, a third-party host and a Tranco rank range, sorted by rank or last probed.
+- Finds sites with `search_by_technology`: products to include or exclude, category, hosting provider and country, CDN, WAF, a third-party host and a Revised traffic rank range, sorted by rank or last seen.
 - Says the price per site returned and the most a request can spend before it searches, and pages only when you say so.
 - Treats `empty` and `detecting` as unknown, never as "none".
 - Enriches a lead list's best rows, not the whole list.

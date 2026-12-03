@@ -4,23 +4,21 @@ Goal: send each old URL that had inbound links to the closest genuinely relevant
 
 ## 1. Extract the old URLs
 
-Wayback CDX API, one line per unique URL that returned 200:
+Build the list from what exists, one line per unique URL:
 
-```
-https://web.archive.org/cdx/search/cdx?url=<domain>/*&output=json&fl=original,statuscode&filter=statuscode:200&collapse=urlkey
-```
+- The URLs a paid deep check (`run_deep_check`, `backlinks` section) returns: the top backlinks with the URLs they point to. Quote its price and get the user's yes first. These have inbound links, so they come first.
+- Any record the user holds of the old site: an old `sitemap.xml`, a CMS export, analytics, Search Console or server logs.
+- The page links (`archive_url`) in `check_spam_history`'s timeline for the years that matter.
 
-`<domain>` is the registered domain without a scheme (use the real one; `example.com` here only as an illustration). Notes:
+Notes:
 
-- Output is JSON: first row is the header, the rest are `[original, statuscode]`.
-- Add `&limit=5000` for big sites; use `&from=YYYY&to=YYYY` to bound years.
+- Revised does not return a full URL list for a name; say so when the sources are thin.
 - Normalize: strip `:80`, lower-case the host, decide whether to treat `www.` and bare the same, drop fragments.
-- Be polite to archive.org: one request, no tight loops.
-- CDX tells you which URLs existed, not which had inbound links. Use `linked_from`, the `links` section of `lookup_domain` and the user's backlink tool where available to prioritize. A paid deep check (`run_deep_check`, `backlinks` section) lists top backlinks with the URLs they point to; quote its price and get the user's yes first. Keep content pages, drop obvious noise (assets, `feed`, `wp-json`, `?s=`, tracking parameters, pagination, tag/date archives).
+- A URL that existed is not the same as a URL that had inbound links. Use `linked_from`, the `links` section of `lookup_domain` and the user's backlink tool where available to prioritize. Keep content pages, drop obvious noise (assets, `feed`, `wp-json`, `?s=`, tracking parameters, pagination, tag/date archives).
 
 ## 2. Map each URL
 
-For each old URL, read the archived page (or its title/slug) and the user's site page inventory. Decide:
+For each old URL, read the old page (or its title/slug) and the user's site page inventory. Decide:
 
 | Situation | Status |
 |---|---|

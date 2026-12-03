@@ -1,10 +1,10 @@
 # Domain redirect map skill: 301 redirects from an old domain in Claude Code, Codex and Cursor
 
-`domain-redirect-map` is an Agent Skills `SKILL.md` from Revised (https://getrevised.com): it builds a redirect map for an expired or old domain from the Wayback CDX and the Revised MCP server, maps each URL to a relevant page with a 301 or returns 410, and writes the snippet for your host in Claude Code, Codex, Cursor and other agents. It cannot say whether redirects will pass ranking value, and it never claims they will.
+`domain-redirect-map` is an Agent Skills `SKILL.md` from Revised (https://getrevised.com): it builds a redirect map for an expired or old domain from the Revised MCP server and the records you hold, maps each URL to a relevant page with a 301 or returns 410, and writes the snippet for your host in Claude Code, Codex, Cursor and other agents. It cannot say whether redirects will pass ranking value, and it never claims they will.
 
 ## What it does
 
-- Lists the old site's real URLs from one Wayback CDX request, keeping content pages and dropping assets, feeds and tracking URLs.
+- Lists the old site's real URLs from the backlinks deep check and your own records, keeping content pages and dropping assets, feeds and tracking URLs.
 - Reads who links to the domain with `lookup_domain`, and offers a priced `run_deep_check` backlinks section to see which old URLs the links hit.
 - Maps each URL to the closest genuinely relevant page on your site with a 301, and uses 410 where nothing relevant exists.
 - Refuses blanket redirects to the homepage, chains, loops and wildcard targets.
@@ -33,7 +33,7 @@ npx skills add getrevised/skills --skill domain-redirect-map
 - **Codex**: `npx skills add` lands it in `.agents/skills/`; add the MCP server with `codex mcp add revised --url https://getrevised.com/api/mcp`
 - **Cursor, GitHub Copilot, Gemini CLI and other Agent Skills tools**: `npx skills add`, plus the MCP server (https://getrevised.com/docs/agent-setup)
 
-**Requirements:** a Revised account (free to start: https://getrevised.com) and the Revised MCP server connected (`https://getrevised.com/api/mcp`, OAuth). Lookups spend credits; priced checks ask first.
+**Requirements:** a Revised account (free to start: https://getrevised.com) and the Revised MCP server connected (`https://getrevised.com/api/mcp`, OAuth). A lookup is one price (a repeat within 24 hours is not charged again, a refresh is); priced checks ask first.
 
 ## Use it
 
@@ -53,7 +53,7 @@ Write the Cloudflare Worker for this redirects.csv and tell me how to check it
 
 1. Takes the old domain and your page inventory from `sitemap.xml`.
 2. Reads `record.links` from `lookup_domain` and, with your yes to the price, the backlinks deep check.
-3. Lists old URLs from the Wayback CDX and maps each to a 301, a 410 or an omission.
+3. Lists old URLs from the deep check and your records and maps each to a 301, a 410 or an omission.
 4. Shows the whole map with counts and waits for your approval.
 5. Writes the snippet for your host and gives the `curl -sI` checks to run after deploy.
 

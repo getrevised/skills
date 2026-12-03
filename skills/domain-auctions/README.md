@@ -3,9 +3,9 @@
 `domain-auctions` is an Agent Skills `SKILL.md` from Revised (https://getrevised.com): it searches live and ended domain auctions on GoDaddy Auctions, drop.com.au and DropCatch through the Revised MCP server in Claude Code, Codex, Cursor and other agents, and watches the ones you pick. It does not sell, bid or buy, and it cannot predict a closing price.
 
 ## What it does
-- Searches live auctions with link, traffic, archive history, Agent Citability and value-range signals on each row.
+- Searches live auctions with link, traffic, Revised history, Agent Citability and value-range signals on each row.
 - Browses in the Auctions page's own order (`recommended`, low-signal names hidden) instead of the default newest-first order.
-- Filters by extension, category, source marketplace, linking sites, years of archive history, last seen bid and end time.
+- Filters by extension, category, source marketplace, linking sites, years of Revised history, last seen bid and end time.
 - Reads one auction closely, including its strongest linking domains.
 - Gives each row's marketplace `url`, the page where you bid: Revised sells nothing.
 - Lists names about to drop (`search_expiring`) on plans that include it.
@@ -48,7 +48,7 @@ Watch the top two from that list, then show me my watch list
 ## How it works
 1. Check the MCP server and call `whoami`.
 2. Ask what the names are for, then call `search_auctions` with `sort: "recommended"` and `hide_low_signal: true`, narrowed by your filters.
-3. Read each row: last seen bid, end time, links, archive years, value range, nulls kept as nulls.
+3. Read each row: last seen bid, end time, links, first and last crawl, value range, nulls kept as nulls.
 4. Open the shortlist with `get_auction` and hand over each row's `url` to bid at the marketplace.
 5. Watch the ones you choose, and stop with a shortlist and the gaps listed. The policy guardrail for expired domains applies.
 
