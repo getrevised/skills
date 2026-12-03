@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Email deliverability check
@@ -26,7 +26,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 This skill's tools:
 
-- **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `check_email_reputation`, only for a complete report, once per domain per 24 hours; a partial report and a failed check are free. `lookup_domain` also carries the same report in `email_reputation`, once per name per 24 hours, but it is the larger lookup: use it only when the person wants the whole record.
+- **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `check_email_reputation`, only for a complete report, once per domain per 24 hours; a partial report and a failed check are free. `lookup_domain` also carries the same report in `email_reputation`, one price, but it is the larger lookup: use it only when the person wants the whole record.
 - **Free:** `whoami`, `get_credit_balance`. On `INSUFFICIENT_CREDITS` (nothing spent) or `low_balance: true`, give the person the reply's `action_url` verbatim.
 
 ## Check and fix
