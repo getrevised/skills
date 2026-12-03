@@ -4,17 +4,17 @@
   "skills": [
     {
       "name": "backlink-check",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "067af1fc3df4773a15bcc6c295bfeb9da3c419cfe8d2f0b812d96b47f44682c1",
-          "size": 3647
+          "sha256": "b7f182a407fc03f3bcf8c6f0f308a03ecca58de2bf5b9c7d7a12c26a587bc144",
+          "size": 3718
         },
         {
           "path": "SKILL.md",
-          "sha256": "c65ddc5773911548915736b62b123ec3666e257ceb7bbfe0031e4b92fad56059",
-          "size": 7430
+          "sha256": "4cc9b2b112dfc0aa99320f639787034ee61ecabba56a01d88849b2b3fc25d474",
+          "size": 7329
         },
         {
           "path": "agents/openai.yaml",
@@ -35,17 +35,17 @@
     },
     {
       "name": "domain-auctions",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "9e0ae002bc583d0f48782095c90879e1518c141ada784577f9e78d009269e7fc",
-          "size": 4027
+          "sha256": "77cffcdeb7dce44b9be5b94e2649977f7dddac8f2304484c9632b2e0adf84ee0",
+          "size": 4034
         },
         {
           "path": "SKILL.md",
-          "sha256": "8207dac1e2cc7172173d129661365380d404c6e7f2ed030bf352246fd34da20d",
-          "size": 7794
+          "sha256": "ac13d21ec27e7ef807b1e2888acbc1aa64e6f2e00fd9b2f4dcf9fc713aeeb414",
+          "size": 7872
         },
         {
           "path": "agents/openai.yaml",
@@ -71,17 +71,17 @@
     },
     {
       "name": "domain-due-diligence",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "2caa87387a2a884fecf5e18fdf20ea945ab1c2d3639295532a5adc68c863bd7b",
-          "size": 3816
+          "sha256": "6b098fa64337f02b61d498443eeaabbadca2230e131e50b689b17c638dde44dc",
+          "size": 3880
         },
         {
           "path": "SKILL.md",
-          "sha256": "6814588dbec549e59054ff5788507c2400a8afb83e9d8bc5df9935040e5224c7",
-          "size": 9433
+          "sha256": "51df8eaad50367192628332f3337e5d2e81c77ec4f218851acf217c68b8cdefd",
+          "size": 9453
         },
         {
           "path": "agents/openai.yaml",
@@ -105,29 +105,29 @@
         },
         {
           "path": "references/vetting.md",
-          "sha256": "179deacd29eaf1f9fb0ac4d9bb61016bc7cf67842e6387f511c6ee37ada23b03",
-          "size": 7399
+          "sha256": "78bff89c9bdb1ecb3e15f950b14f2fabe64966c238c040e844e52be560a756ff",
+          "size": 7145
         }
       ]
     },
     {
       "name": "domain-history-check",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "03b8317a06371edfd7e44bee6f745191f8dbebdcc18ad1b0688bb28d28a2fde2",
-          "size": 3708
+          "sha256": "ba2c8b15041a70cab1c9645444d2c92d0236371482f35f8c4c43b2bd27f60214",
+          "size": 3737
         },
         {
           "path": "SKILL.md",
-          "sha256": "6df5d787464efc6ee7109fb67bf0fb30b3b64548f5c524b052d23b172bdad928",
-          "size": 6520
+          "sha256": "a8c0ee60a59281dfa3f1c6f67a8e9612f01429543f751ab2df2bc2d5f221daed",
+          "size": 6622
         },
         {
           "path": "agents/openai.yaml",
-          "sha256": "c1854a62af14ce3d20a7a1a0c5333f9866d0a0a196efdb090d5a9073df5d1c92",
-          "size": 224
+          "sha256": "03b2690a5f0ff09cda4aa37512fe2614a75b1199cd6179a15373828835409ccc",
+          "size": 227
         },
         {
           "path": "assets/icon-large.png",
@@ -143,17 +143,17 @@
     },
     {
       "name": "domain-lookup",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "files": [
         {
           "path": "README.md",
-          "sha256": "80d848f370a22bbb3d415a75a9461efd592ebb3c824d71fc9eff24628df4af59",
-          "size": 3902
+          "sha256": "c2102e5a1ea52fe73064aeba546a471e196d1f26a1a47e278f8d44429278a9e0",
+          "size": 3894
         },
         {
           "path": "SKILL.md",
-          "sha256": "4ad31182367d0e0b8f3072fdecbb5866f4cf79a6f4192824567f9abfdcf4a642",
-          "size": 7252
+          "sha256": "62ea16d3849047f7322111c4f4eddffe76ff16637194e3e3449a37d90c486210",
+          "size": 6916
         },
         {
           "path": "agents/openai.yaml",
@@ -174,17 +174,17 @@
     },
     {
       "name": "domain-monitor",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "3fca72ebb2d655e62154eea0b886ceb67ccd3948d6b26fcb5aa745dc1f2ba97d",
-          "size": 3475
+          "sha256": "e28eef8c8743918c7ecb9718b67787a4a3c605a8a1ca0bc657126c842c0c4263",
+          "size": 3470
         },
         {
           "path": "SKILL.md",
-          "sha256": "09d0bf33d4f8776f931d0385e49799c1297a155e971011cfbfc3594562984e4d",
-          "size": 8050
+          "sha256": "2a817960888bed3fede6c8c9fd3846029ff5b8f14882c9682d0d0d8d9d725ede",
+          "size": 8030
         },
         {
           "path": "agents/openai.yaml",
@@ -210,17 +210,17 @@
     },
     {
       "name": "domain-redirect-map",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "5e8d319907e3ea11ac1d5563a35b8948f0b623bd5683061459e7125bdb9a2e90",
-          "size": 3868
+          "sha256": "a5a45c7d262139734ef570083818259e8f64302c8f83962d08be64aacaf43a23",
+          "size": 3973
         },
         {
           "path": "SKILL.md",
-          "sha256": "1fd29e6fa7b56a3dbe9a50dffd7053afbc93676b9dc626df0832528750002030",
-          "size": 8057
+          "sha256": "648ba37a8d594e1e66bf739408b6c28d1fb28f9938215c4ddb0bb42391e68b5d",
+          "size": 8200
         },
         {
           "path": "agents/openai.yaml",
@@ -244,14 +244,14 @@
         },
         {
           "path": "references/redirects.md",
-          "sha256": "2ecdb6a4f8fe7fa7c88d44982cf3ba21e0f8e0c6a4d8588579cc9a3eb239dd12",
-          "size": 6533
+          "sha256": "71a58d5b8666e6b51d44f1d7e1084f0c5e9715c3f134062ab81b28b6b80b0201",
+          "size": 6434
         }
       ]
     },
     {
       "name": "domain-valuation",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -260,8 +260,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "8c739c47f9d1345073139c552186f0519a9f53ba1b11047810763955f3915f7e",
-          "size": 5542
+          "sha256": "3606ae3ca9b6a89cb4c8e675fe4fb91805393deb254ab9fff5575ec4b1c5579a",
+          "size": 5548
         },
         {
           "path": "agents/openai.yaml",
@@ -282,7 +282,7 @@
     },
     {
       "name": "email-deliverability-check",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -291,8 +291,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "3788786b6d99abe715aa63cca6a0bc291526e514e2aa46c3e63fcfd51a6bd1d1",
-          "size": 8092
+          "sha256": "7cb6625040a1bcea1c9ca5e456bcc03c9de5ba48862c4b61b8e3490eeae6b517",
+          "size": 8075
         },
         {
           "path": "agents/openai.yaml",
@@ -313,17 +313,17 @@
     },
     {
       "name": "expired-domain-finder",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "files": [
         {
           "path": "README.md",
-          "sha256": "1d51c45cac6f299217c4df14db98ee7ac99db023a19d1ee0a5f2eaa0fcafbecd",
-          "size": 4363
+          "sha256": "2a17f40d0cac49082b021d1a2ea0bbd0dc4723d0d7a8d509576832e34f7106d6",
+          "size": 4359
         },
         {
           "path": "SKILL.md",
-          "sha256": "a655a6eaea9918c39a03bc520500ccd780093918fc3066fb19eab4faf12a6b3a",
-          "size": 11347
+          "sha256": "30f53912c6a43bbd38328f143a0fca99c404fa917ab3493f27f1fac3e9ca876e",
+          "size": 11478
         },
         {
           "path": "agents/openai.yaml",
@@ -347,14 +347,14 @@
         },
         {
           "path": "references/vetting.md",
-          "sha256": "179deacd29eaf1f9fb0ac4d9bb61016bc7cf67842e6387f511c6ee37ada23b03",
-          "size": 7399
+          "sha256": "78bff89c9bdb1ecb3e15f950b14f2fabe64966c238c040e844e52be560a756ff",
+          "size": 7145
         }
       ]
     },
     {
       "name": "register-domain",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -363,8 +363,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "e2356f88b69c7a6aa2646f9dff981d7196e9d985e551f1300029e45606efd04c",
-          "size": 7639
+          "sha256": "91da8c24d8d81cc3cbc69403124158b27a1148be43fb11568e327e4c08ee9085",
+          "size": 7589
         },
         {
           "path": "agents/openai.yaml",
@@ -395,17 +395,17 @@
     },
     {
       "name": "revised",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "files": [
         {
           "path": "README.md",
-          "sha256": "67b78e5d878f194541f1983fce787aced4c33f794f4d5eb2ecaa877fe12893ba",
-          "size": 4155
+          "sha256": "6b3c09a6bc5d63ad0187079bbea7c54717db43693988d1dd0e9dd803dbec614a",
+          "size": 4159
         },
         {
           "path": "SKILL.md",
-          "sha256": "01c5380aa323563b22521ec5dea963cb0b760590015c9edc03da65652fe138a2",
-          "size": 13795
+          "sha256": "912c35ce16a583e63e6043df930019dae565f6ad6408df7dc32d8b1cf333f850",
+          "size": 13790
         },
         {
           "path": "agents/openai.yaml",
@@ -424,8 +424,8 @@
         },
         {
           "path": "references/mcp-and-api.md",
-          "sha256": "2a0f9bb996e16c5a4e83def93e74d7a693748f8e0b7f6aa8cb51189dafc5adb4",
-          "size": 45742
+          "sha256": "c2eacfa56b746c4468f79384dcbb1f1dc0238a154f191658a19aad06d930a4fc",
+          "size": 45109
         },
         {
           "path": "references/policy.md",
@@ -436,17 +436,17 @@
     },
     {
       "name": "tech-stack-lookup",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "files": [
         {
           "path": "README.md",
-          "sha256": "7fea808dd0e45383ea23cc6e8042a5275ef39630cc7a4dffbe9654b883d09435",
-          "size": 3551
+          "sha256": "476abf4ae245511b1c1de7b6e7baaf4dd39a114b165fce230d539b7ea5b0314e",
+          "size": 3558
         },
         {
           "path": "SKILL.md",
-          "sha256": "c387de0e4f0ae3429e46a3699208c6555c380f4d85df6db8f378200d50c369e5",
-          "size": 8112
+          "sha256": "93bf04ad74fc0ef846477f88d73166b264c2956870c7836e4f514e08707f2fab",
+          "size": 8093
         },
         {
           "path": "agents/openai.yaml",

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Domain valuation
@@ -41,7 +41,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 ## Free context, no extra charge
 
-If the person already ran a lookup, its `valuation` section holds a stored `low_usd` and `high_usd`. An auction row also carries `value_low_usd` and `value_high_usd`. Both are ranges and both may be null. Quote them as ranges with their source. For more depth on a lookup, `domain-lookup`.
+If the person already ran a lookup, its `valuation` section holds a stored `low_usd` and `high_usd`. An auction row also carries `value_low_usd` and `value_high_usd`. Both are ranges and both may be null. Quote them as ranges with their `as_of` date. For more depth on a lookup, `domain-lookup`.
 
 ## Errors
 

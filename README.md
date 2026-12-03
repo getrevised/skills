@@ -6,7 +6,7 @@ Setup guide: [Revised agent setup](https://getrevised.com/docs/agent-setup).
 
 ## What is Revised?
 
-[Revised](https://getrevised.com) is domain intelligence for the AI age. It looks up any domain (backlinks and linking sites, traffic rank, Agent Citability, registration and expiry, archive and spam history, an estimated value), searches the names it tracks, and keeps a curated directory of expired names that still carry link history. It also reads live domain auctions and watches your own domains for changes. Revised does not sell domain names: you register a name at any registrar.
+[Revised](https://getrevised.com) is domain intelligence for the AI age. It looks up any domain (backlinks and linking sites, traffic rank, Agent Citability, registration and expiry, Revised history and spam history, an estimated value), searches the names it tracks, and keeps a curated directory of expired names that still carry link history. It also reads live domain auctions and watches your own domains for changes. Revised does not sell domain names: you register a name at any registrar.
 
 ## What's in this repo
 
@@ -17,7 +17,7 @@ This repo is the one home of the Revised agent skills and agent plugins. Every i
 | [`revised`](skills/revised/SKILL.md) | Core: connect Revised, credits, which tool to use, feedback and support; lists the companion skills | `npx skills add getrevised/skills --skill revised` |
 | [`expired-domain-finder`](skills/expired-domain-finder/SKILL.md) | Find expired domains with backlinks and history, vet them, hold one, and plan registration | `npx skills add getrevised/skills --skill expired-domain-finder` |
 | [`domain-auctions`](skills/domain-auctions/SKILL.md) | Search live and ended domain auctions and names about to drop; the bid happens on the auction marketplace | `npx skills add getrevised/skills --skill domain-auctions` |
-| [`domain-lookup`](skills/domain-lookup/SKILL.md) | Look up any domain: links, traffic rank, registration and expiry, archive history, Agent Citability | `npx skills add getrevised/skills --skill domain-lookup` |
+| [`domain-lookup`](skills/domain-lookup/SKILL.md) | Look up any domain: links, traffic rank, registration and expiry, Revised history, Agent Citability | `npx skills add getrevised/skills --skill domain-lookup` |
 | [`tech-stack-lookup`](skills/tech-stack-lookup/SKILL.md) | What a site is built with (CMS, hosting, CDN, bot protection, scripts), or find sites by technology; says the cost first | `npx skills add getrevised/skills --skill tech-stack-lookup` |
 | [`domain-history-check`](skills/domain-history-check/SKILL.md) | Check what a domain used to be and whether its past includes spam | `npx skills add getrevised/skills --skill domain-history-check` |
 | [`domain-valuation`](skills/domain-valuation/SKILL.md) | A value range for a name, never a price or an appraisal | `npx skills add getrevised/skills --skill domain-valuation` |
@@ -42,7 +42,7 @@ Codex reads each skill's `agents/openai.yaml` for its display metadata. `manifes
 
 ## Prerequisites
 
-The skills drive the **Revised MCP server**, which must be connected. Sign-in is OAuth in the browser; there is no key to paste. You need a Revised account (free to start: https://getrevised.com). Lookups and some checks spend credits; priced checks ask first, and the skills read every price from the server instead of quoting one. Plans: https://getrevised.com/pricing.
+The skills drive the **Revised MCP server**, which must be connected. Sign-in is OAuth in the browser; there is no key to paste. You need a Revised account (free to start: https://getrevised.com). A lookup is one price (a repeat by the same account within 24 hours is not charged again, a refresh is) and some checks spend credits; priced checks ask first, and the skills read every price from the server instead of quoting one. Plans: https://getrevised.com/pricing.
 
 ## Installing
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Register Domain
@@ -27,7 +27,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 How this skill's tools spend:
 
 - **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `check_availability` (per answered name; `unknown` and `rejected` are free; repeats inside 24 hours free).
-- **Confirm-gated:** none in this skill. If you reach for `lookup_domain` with `live: true`, call it without `confirm`, show the price, and call again with `confirm: true` only after a yes.
+- **Confirm-gated:** none in this skill. If you reach for `lookup_domain`, tell the person it costs credits first; a refresh charges again.
 - **Free:** `whoami`, `release_hold`, `add_my_domains` and the other tools. On `INSUFFICIENT_CREDITS` (nothing spent) or `low_balance: true`, give the person the reply's `action_url` verbatim.
 
 The registrar charges separately, in its own currency, outside Revised credits.

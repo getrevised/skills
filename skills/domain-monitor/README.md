@@ -1,6 +1,6 @@
 # Domain monitoring skill for Claude Code, Codex and Cursor
 
-`domain-monitor` is an Agent Skills `SKILL.md` from Revised (https://getrevised.com): it adds your own domains to a private watch list through the Revised MCP server in Claude Code, Codex, Cursor and other coding agents, reads what changed, and sets email digests, alert rules and signed webhooks. It reports stored data from scheduled re-checks; reading the list starts no live check.
+`domain-monitor` is an Agent Skills `SKILL.md` from Revised (https://getrevised.com): it adds your own domains to a private watch list through the Revised MCP server in Claude Code, Codex, Cursor and other coding agents, reads what changed, and sets email digests, alert rules and signed webhooks. It reports stored data from scheduled re-checks; reading the list starts no check.
 
 ## What it does
 

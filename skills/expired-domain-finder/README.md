@@ -47,7 +47,7 @@ Search Revised for expired .com domains with at least one recognisable linking s
 ```
 
 ```text
-Plan the redirects for an old domain I just registered, using the Wayback URLs and the pages on https://example.org
+Plan the redirects for an old domain I just registered, using the old URLs and the pages on https://example.org
 ```
 
 ## How it works

@@ -1,16 +1,16 @@
 ---
 name: domain-auctions
-description: "Search live and ended domain auctions on GoDaddy Auctions, drop.com.au and DropCatch with link, traffic, archive history and value signals, watch the ones that matter, and list names about to drop, through the Revised MCP server in Claude Code, Codex, Cursor and other agents. Revised sells nothing: each row's url is where you bid. Use when asked \"find domain auctions\", \"expired domain auctions with backlinks\", \"what are the best domain auctions ending soon\", \"which domains are about to drop\" or \"GoDaddy auctions with backlinks\"."
+description: "Search live and ended domain auctions on GoDaddy Auctions, drop.com.au and DropCatch with link, traffic, Revised history and value signals, watch the ones that matter, and list names about to drop, through the Revised MCP server in Claude Code, Codex, Cursor and other agents. Revised sells nothing: each row's url is where you bid. Use when asked \"find domain auctions\", \"expired domain auctions with backlinks\", \"what are the best domain auctions ending soon\", \"which domains are about to drop\" or \"GoDaddy auctions with backlinks\"."
 license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Domain auctions
 
-Search live and recently ended domain auctions on other marketplaces, ranked by what is known about the name: links, traffic rank, archive history, Agent Citability and a value range. The skill finds and watches auctions. It does not sell, bid or buy, and it cannot tell you what a name will close at.
+Search live and recently ended domain auctions on other marketplaces, ranked by what is known about the name: links, traffic rank, Revised history, Agent Citability and a value range. The skill finds and watches auctions. It does not sell, bid or buy, and it cannot tell you what a name will close at.
 
 ## Before the first call
 
@@ -29,9 +29,9 @@ Every auction tool is free of credits: `search_auctions`, `get_auction`, `search
 ## The job
 
 1. **Brief.** Ask what the names are for (topic, extension, a ceiling on the last seen bid if any). Call `list_categories` once if you want to filter by category: use the `code` values it returns, not free words.
-2. **Browse.** Call `search_auctions` with `sort: "recommended"` and `hide_low_signal: true`: that is the Auctions page's own order, and the default order (newest) is mostly junk. `recommended` pages with `offset` and the reply's `next_offset`, not `cursor`. Narrow with `q` (part of the name), `tld`, `category`, `source` (`godaddy_auction`, `drop_com_au`, `dropcatch_auction`), `min_citability`, `min_wayback_years`, `min_linked_from_count`, `linked_from` (for example `Wikipedia,Hacker News`), `max_price`, `ends_before`. For "ending soon" use `sort: "ending_soon"`. For other orders (`bids`, `price`, `links`, `strong_linkers`, `value`) paging is by `next_cursor` passed back as `cursor` with the same filters.
-3. **Read each row.** `price_usd` is the last seen bid (or the listed price), never a final price, and can be hours old: say "last seen bid". `ends_at`, `bids`, `featured_rank` (a ranking, not a score), `cc_linking_domains`, `crux_bucket`, `wayback_*` dates, `category`, `spam_flag`, `citability_score`, `value_low_usd` and `value_high_usd` (a range). A null is absent data, never zero. A minimum filter or a sort drops rows without that column.
-4. **Read the shortlist closely.** `get_auction` with the `id` exactly as `search_auctions` returned it (a string; never parse it to a number). It adds `cc_top_linkers`, the strongest linking domains.
+2. **Browse.** Call `search_auctions` with `sort: "recommended"` and `hide_low_signal: true`: that is the Auctions page's own order, and the default order (newest) is mostly junk. `recommended` pages with `offset` and the reply's `next_offset`, not `cursor`. Narrow with `q` (part of the name), `tld`, `category`, `source` (`godaddy_auction`, `drop_com_au`, `dropcatch_auction`), `min_citability`, `min_history_years`, `min_linked_from_count`, `linked_from` (for example `Wikipedia,Hacker News`), `max_price`, `ends_before`. For "ending soon" use `sort: "ending_soon"`. For other orders (`bids`, `price`, `links`, `strong_linkers`, `value`) paging is by `next_cursor` passed back as `cursor` with the same filters.
+3. **Read each row.** `price_usd` is the last seen bid (or the listed price), never a final price, and can be hours old: say "last seen bid". `ends_at`, `bids`, `featured_rank` (a ranking, not a score), `linking_domains`, `traffic_rank`, `first_crawled` and `last_crawled`, `category`, `spam_flag`, `citability_score`, `value_low_usd` and `value_high_usd` (a range). A null is absent data, never zero. A minimum filter or a sort drops rows without that column.
+4. **Read the shortlist closely.** `get_auction` with the `id` exactly as `search_auctions` returned it (a string; never parse it to a number). It adds `top_linkers`, the strongest linking domains.
 5. **Send them to the marketplace.** Give the row's `url`: that page is where the person bids. `url_kind` `listing` is the exact page; `search` is the marketplace's search page for the name. Never offer a bid link for an ended row.
 6. **Drops soon.** `search_expiring` takes the same filters and rows: names whose registry expiry is coming, with no live auction. `ends_at` is the listing's end or else the registry expiry. It needs a paid plan: Free is answered `UPGRADE_REQUIRED`, and it can also answer `NOT_AVAILABLE`; say so and carry on with `search_auctions`.
 7. **Watch.** With the person's yes, `watch_listing` with `listing_type: "auction"` and the auction `id`. `list_watched` shows the list and `used` against `limit`; `unwatch_listing` removes one. A watch reserves nothing and tells nobody. At the cap the answer is `LIMIT_REACHED`: give the person the limit, do not loop. A watched auction raises ending-soon and ended events to the account's My domains webhook, so an account with no webhook endpoint gets none. For `label`, use a public name or the id.
@@ -39,7 +39,7 @@ Every auction tool is free of credits: `search_auctions`, `get_auction`, `search
 
 ## Go deeper (optional, each priced separately)
 
-- `lookup_domain` on a row: spends credits automatically, once per name per 24 hours. Tell the person first. For more depth, `domain-lookup`.
+- `lookup_domain` on a row: one price, spends credits automatically (the same account repeating it within 24 hours is not charged again; a refresh is). Tell the person first. For more depth, `domain-lookup`.
 - `estimate_value`: confirm-gated; a range, not a price. For more depth, `domain-valuation`.
 - `check_spam_history`: confirm-gated. For more depth, `domain-history-check`.
 

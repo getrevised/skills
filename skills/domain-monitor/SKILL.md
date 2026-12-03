@@ -1,11 +1,11 @@
 ---
 name: domain-monitor
-description: "Monitor your own domains through the Revised MCP server in Claude Code, Codex, Cursor and other coding agents: add names to a private list, read what changed (expiry, registration status, blocklist listings, email records, referring domains), and set email digests, alert rules and signed webhooks. It reports stored data on a schedule and starts no live check by reading. Use when asked to \"monitor my domains\", \"set up domain expiry alerts\", \"alert me when my domain changes\" or \"send a webhook when my domain changes\"."
+description: "Monitor your own domains through the Revised MCP server in Claude Code, Codex, Cursor and other coding agents: add names to a private list, read what changed (expiry, registration status, blocklist listings, email records, referring domains), and set email digests, alert rules and signed webhooks. It reports stored data on a schedule and starts no check by reading. Use when asked to \"monitor my domains\", \"set up domain expiry alerts\", \"alert me when my domain changes\" or \"send a webhook when my domain changes\"."
 license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Domain monitor
@@ -28,7 +28,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 ## Set up monitoring
 
-1. **Add the names.** `add_my_domains` with `domains` (1 to 2,000 names or URLs per call) and an optional `label` applied to every name in the call. Each answer is `accepted`, `duplicate` or `invalid` (with a reason). A name is reduced to its registrable domain (`shop.example.com` is stored as `example.com`). If the call would pass the plan's cap, nothing is added and the refusal is `RATE_LIMITED` with the cap: send fewer names or remove some. Adding starts the first live check.
+1. **Add the names.** `add_my_domains` with `domains` (1 to 2,000 names or URLs per call) and an optional `label` applied to every name in the call. Each answer is `accepted`, `duplicate` or `invalid` (with a reason). A name is reduced to its registrable domain (`shop.example.com` is stored as `example.com`). If the call would pass the plan's cap, nothing is added and the refusal is `RATE_LIMITED` with the cap: send fewer names or remove some. Adding starts the first check.
 2. **Read the list.** `list_my_domains` (`limit` up to 50, `offset`; `next_offset` is null on the last page). Each row has `id`, name, `label`, `note`, a `summary` of the latest stored values and `monitor`: `status` (`pending`, `tracked` or `failed`), `reason_text` when failed, `last_checked_at` and `next_check_at`. `email_reputation` carries `state` (`clean`, `listed` or `unchecked`), the `listed` blocklist names, `auth` for mx, spf and dmarc, and `checked_at`. `monitoring` on the page says when the scheduled re-check last ran and how many names are overdue. `get_my_domain` reads one row by `id`. A `failed` row is retried later: say the reason, do not loop.
 3. **Label and annotate.** `update_my_domain` with `id` and `label` (up to 80 characters) or `note` (up to 1,000). An empty string or null clears it. Labels let one alert rule cover a group.
 4. **Read what changed.** `list_my_domain_changes`, newest first. `since` takes an ISO date such as `2026-11-01`; `domain_id` picks one row; `material_only: true` keeps what a digest would list. An entry with `kind: "baseline"` is the first sighting of a name, not a change. Each real change has `changes` as `{field, from, to, material}`: valuation range, history verdict, citability band, referring domains, registration status, expiry date, availability, and expiry within 30 days. Reading the log starts no check.
@@ -43,7 +43,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 - Names in the list are private to the account and appear only in that account's alerts.
 - Ask before choosing a cadence, adding a webhook or removing names.
-- Reading the list or the log never starts a live check. If the person wants fresh data on one name, that is `lookup_domain` with its own price and confirm step, and `domain-lookup` covers it.
+- Reading the list or the log never starts a check. If the person wants fresh data on one name, that is a refresh `lookup_domain`, which charges again, and `domain-lookup` covers it.
 - A null or missing value means Revised holds nothing, never zero. The list does not run the valuation or history checks, so those can stay null.
 - Do not promise delivery of an alert at a given time: webhooks retry with backoff and can end `dead`; say so.
 - Never put the webhook secret, or an API key, in a message you write to a file or a ticket.

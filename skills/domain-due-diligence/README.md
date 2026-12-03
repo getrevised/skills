@@ -33,7 +33,7 @@ npx skills add getrevised/skills --skill domain-due-diligence
 - **Codex**: `npx skills add` lands it in `.agents/skills/`; add the MCP server with `codex mcp add revised --url https://getrevised.com/api/mcp`
 - **Cursor, GitHub Copilot, Gemini CLI and other Agent Skills tools**: `npx skills add`, plus the MCP server (https://getrevised.com/docs/agent-setup)
 
-**Requirements:** a Revised account (free to start: https://getrevised.com) and the Revised MCP server connected (`https://getrevised.com/api/mcp`, OAuth). Lookups spend credits; priced checks ask first.
+**Requirements:** a Revised account (free to start: https://getrevised.com) and the Revised MCP server connected (`https://getrevised.com/api/mcp`, OAuth). A lookup is one price (a repeat within 24 hours is not charged again, a refresh is); priced checks ask first.
 
 ## Use it
 
@@ -53,7 +53,7 @@ Give me a buy, buy with caveats and walk-away list for these three names
 
 1. Takes the name, your plan for it and your site, and shows the order of checks with which ones spend credits.
 2. Looks up the name and reads each section as held or not held.
-3. Screens its history, reads the archived years and applies the reject rules.
+3. Screens its history, reads the years of history and applies the reject rules.
 4. Reads linkers, email reputation and a value range, asking before each confirm-gated call.
 5. Writes the verdict lists with reasons and unknowns.
 

@@ -8,7 +8,7 @@
 - Calls `whoami` once to read the plan, the credit balance, what each feature costs for this account and the latest skill version.
 - Explains which tools spend credits automatically, which ask for a yes first, and which are free.
 - Keeps a "Choosing a tool" table for every Revised tool, so the agent picks `lookup_domain`, `search_domains`, `check_spam_history` or `estimate_value` for the right question.
-- Looks up one name in short form, with the live fill gated behind a price and a yes.
+- Looks up one name in short form: one lookup, one price, missing data fetched within it.
 - Offers feedback and support: `send_feedback` and `contact_support`, only after you agree to the text.
 - Carries the expired-domain-abuse guardrail and the rules on nulls and republishing open-tier names.
 - Lists the companion skills and offers the install command when a request matches one.
