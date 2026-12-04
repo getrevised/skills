@@ -4,7 +4,7 @@
   "skills": [
     {
       "name": "backlink-check",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -13,7 +13,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "c65ddc5773911548915736b62b123ec3666e257ceb7bbfe0031e4b92fad56059",
+          "sha256": "6493e8a4de93f9214ee2fd1d4942c869d00f653cb88dff656e6130a3d0b5045f",
           "size": 7430
         },
         {
@@ -23,19 +23,19 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         }
       ]
     },
     {
       "name": "domain-auctions",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -44,7 +44,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "8207dac1e2cc7172173d129661365380d404c6e7f2ed030bf352246fd34da20d",
+          "sha256": "0a3e580d15fa7b4e5a0ecb028718ed8ff203407247fcc32ec47e341d62c26816",
           "size": 7794
         },
         {
@@ -54,13 +54,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/policy.md",
@@ -71,7 +71,7 @@
     },
     {
       "name": "domain-due-diligence",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -80,7 +80,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "6814588dbec549e59054ff5788507c2400a8afb83e9d8bc5df9935040e5224c7",
+          "sha256": "b8141138ee4dfa2e8c3e346b2d85656fe8a081d5ef89a1b36c3e17128af5672f",
           "size": 9433
         },
         {
@@ -90,13 +90,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/policy.md",
@@ -112,7 +112,7 @@
     },
     {
       "name": "domain-history-check",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -121,7 +121,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "6df5d787464efc6ee7109fb67bf0fb30b3b64548f5c524b052d23b172bdad928",
+          "sha256": "078c1c1609fbbea3db36cb3b3938d2edc4fd2c916954f9e36666d3b90ee2826b",
           "size": 6520
         },
         {
@@ -131,19 +131,19 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         }
       ]
     },
     {
       "name": "domain-lookup",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "files": [
         {
           "path": "README.md",
@@ -152,7 +152,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "4ad31182367d0e0b8f3072fdecbb5866f4cf79a6f4192824567f9abfdcf4a642",
+          "sha256": "eb684b2bed73a9368b0ce6571af32fdc3cda2b9ff6e46af5f3801fdfd87a8aae",
           "size": 7252
         },
         {
@@ -162,19 +162,19 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         }
       ]
     },
     {
       "name": "domain-monitor",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -183,7 +183,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "09d0bf33d4f8776f931d0385e49799c1297a155e971011cfbfc3594562984e4d",
+          "sha256": "28a4fb50d123a97ba45fa118b55b0aea142669ee9c067ecd63721c4b78c1b87a",
           "size": 8050
         },
         {
@@ -193,13 +193,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/verify-webhook.md",
@@ -210,7 +210,7 @@
     },
     {
       "name": "domain-redirect-map",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -219,7 +219,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "1fd29e6fa7b56a3dbe9a50dffd7053afbc93676b9dc626df0832528750002030",
+          "sha256": "5e7a2aea63e6db0d2bca34f0e9e3102ca2e52b9c4bb577bd93c6b4cdaebe8f34",
           "size": 8057
         },
         {
@@ -229,13 +229,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/policy.md",
@@ -251,7 +251,7 @@
     },
     {
       "name": "domain-valuation",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -260,7 +260,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "8c739c47f9d1345073139c552186f0519a9f53ba1b11047810763955f3915f7e",
+          "sha256": "ff07bce3d8d7faedb70205cde0d66ec329594723a095c6e067876c787bf09116",
           "size": 5542
         },
         {
@@ -270,19 +270,19 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         }
       ]
     },
     {
       "name": "email-deliverability-check",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -291,7 +291,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "3788786b6d99abe715aa63cca6a0bc291526e514e2aa46c3e63fcfd51a6bd1d1",
+          "sha256": "dde523ab542c766e2bdfaf2f321ae231c69bddcd983c42a28db1e1778e3c8984",
           "size": 8092
         },
         {
@@ -301,19 +301,19 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         }
       ]
     },
     {
       "name": "expired-domain-finder",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "files": [
         {
           "path": "README.md",
@@ -322,7 +322,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "a655a6eaea9918c39a03bc520500ccd780093918fc3066fb19eab4faf12a6b3a",
+          "sha256": "7e7db23e588302c4430331fee6434459027db672308180d97e4e09c7835408ab",
           "size": 11347
         },
         {
@@ -332,13 +332,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/policy.md",
@@ -354,7 +354,7 @@
     },
     {
       "name": "register-domain",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -363,7 +363,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "e2356f88b69c7a6aa2646f9dff981d7196e9d985e551f1300029e45606efd04c",
+          "sha256": "d65cf10d1b43051fd8be86bd2265debaad25281d2aa6504b1e27a64e0bcf9c14",
           "size": 7639
         },
         {
@@ -373,13 +373,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/policy.md",
@@ -395,7 +395,7 @@
     },
     {
       "name": "revised",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "files": [
         {
           "path": "README.md",
@@ -404,7 +404,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "01c5380aa323563b22521ec5dea963cb0b760590015c9edc03da65652fe138a2",
+          "sha256": "cdad39966d02bf8639784c8e9f07597a72ae241d2ce877e8a175d2b862b93b8a",
           "size": 13795
         },
         {
@@ -414,13 +414,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         },
         {
           "path": "references/mcp-and-api.md",
@@ -436,7 +436,7 @@
     },
     {
       "name": "tech-stack-lookup",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": [
         {
           "path": "README.md",
@@ -445,7 +445,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "c387de0e4f0ae3429e46a3699208c6555c380f4d85df6db8f378200d50c369e5",
+          "sha256": "55d9343f7c482b5a073c92982c573c99fc026df003348256a174ad194ba4305c",
           "size": 8112
         },
         {
@@ -455,13 +455,13 @@
         },
         {
           "path": "assets/icon-large.png",
-          "sha256": "161ab0c98b9b71e7b30ea5a034985bc0a4c24ef0c617a1c75e0fdc8f82aedf3c",
-          "size": 12521
+          "sha256": "cf7ace2bfa99e0850e4f02212f407c65d4627d8affc5b494f4575945d2ed14b6",
+          "size": 42464
         },
         {
           "path": "assets/icon-small.svg",
-          "sha256": "badabf5d5edffeca929fb0af2039f84b163507f0ddc0a99a16a79ef1e2d0c3a3",
-          "size": 162
+          "sha256": "e4813ee3145aaf138ba0c7d322fd8f7565c62881549eff073049e6dc9a4aa794",
+          "size": 2034
         }
       ]
     }
