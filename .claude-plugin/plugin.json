@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "revised",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "displayName": "Revised",
   "description": "Domain intelligence for coding agents: look up any domain, find expired domains and auctions, find sites by technology, check spam history, value and monitor names, and plan registration and redirects, through the Revised MCP server.",
   "author": {

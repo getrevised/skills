@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Domain monitor
