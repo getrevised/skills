@@ -53,7 +53,7 @@ Give me a buy, buy with caveats and walk-away list for these three names
 
 1. Takes the name, your plan for it and your site, and shows the order of checks with which ones spend credits.
 2. Looks up the name and reads each section as held or not held.
-3. Screens its history, reads the archived years and applies the reject rules.
+3. Screens its history, reads the past years and applies the reject rules.
 4. Reads linkers, email reputation and a value range, asking before each confirm-gated call.
 5. Writes the verdict lists with reasons and unknowns.
 

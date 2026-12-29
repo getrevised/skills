@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Domain valuation
@@ -32,7 +32,8 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 1. **Name.** Take one domain such as `example.com`. `https://` and `www.` are stripped and a subdomain is reduced to its registrable name. An IP address, path, port or query is refused with `INVALID_ARGUMENT`.
 2. **Ask first.** Call `estimate_value` with `domain` and no `confirm`. It spends nothing and answers `status: "confirmation_required"` with the price. Show it and wait for a yes.
 3. **Run it.** Call again with `confirm: true`. Optionally add `idempotency_key` (8 to 120 characters: letters, digits and `. _ : -`) so a retry after a timeout is charged once. The call takes 4 to 8 seconds; allow for that before treating it as failed.
-4. **Read the reply.** `low_usd` (10th percentile), `estimate_usd` (the aftermarket point estimate), `high_usd` (90th percentile), `model_version` and `note`, in whole US dollars.
+4. **Read the reply.** `low_usd` (10th percentile), `estimate_usd` (the aftermarket point estimate), `high_usd` (90th percentile), `low_confidence`, `model_version` and `note`, in whole US dollars.
+   - If `low_confidence` is true the range is too wide: give `low_usd` as a rough floor and do not quote `estimate_usd` as the value.
    - **Lead with the range**: "a range, not a price", low to high, then the point estimate as a secondary figure.
    - If the name has dropped or expired, say that `estimate_usd` runs high for those names, which usually sell near `low_usd`.
    - If `junk: true` with null figures: there is no estimate for this name. Say that. It is not worth zero; we hold no figure. Nothing was charged.

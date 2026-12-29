@@ -5,12 +5,12 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "3.1.1"
+  version: "3.1.2"
 ---
 
 # Revised
 
-Revised is domain intelligence: what the web knows about a domain name (links, traffic rank, Agent Citability, registration and expiry, archive history, an estimated value, spam history, email reputation), plus a curated directory of expired domains and a feed of auctions. This skill connects the agent, explains credits and plans, and picks the right tool. Revised does not sell domain names, and a record is evidence about a name, never a recommendation.
+Revised is domain intelligence: what the web knows about a domain name (links, traffic rank, Agent Citability, registration and expiry, Revised history, an estimated value, spam history, email reputation), plus a curated directory of expired domains and a feed of auctions. This skill connects the agent, explains credits and plans, and picks the right tool. Revised does not sell domain names, and a record is evidence about a name, never a recommendation.
 
 ## Before the first call
 
@@ -26,8 +26,8 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 How each tool spends:
 
-- **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `lookup_domain` (once per name per 24 hours; repeats free), `check_availability` (per answered name; `unknown` and `rejected` are free), `check_email_reputation` (complete report only; once per domain per 24 hours; partial and failed are free).
-- **Confirm-gated** (call without `confirm`, show the returned price, call again with `confirm: true` only after a yes in this conversation): `lookup_domain` with `live: true`, `estimate_value` (a name with too little signal returns no figure and costs nothing), `check_spam_history` (a failed check is refunded), `run_deep_check` (priced by section).
+- **Automatic, no confirm step** (tell the person it costs credits before the FIRST call): `lookup_domain` (once per name per 24 hours; repeats free; `refresh: true` charges again), `get_history_page` (per page delivered, when the server lists it), `check_availability` (per answered name; `unknown` and `rejected` are free), `check_email_reputation` (complete report only; once per domain per 24 hours; partial and failed are free).
+- **Confirm-gated** (call without `confirm`, show the returned price, call again with `confirm: true` only after a yes in this conversation): `estimate_value` (a name with too little signal returns no figure and costs nothing), `check_spam_history` (a failed check is refunded), `run_deep_check` (priced by section).
 - **Automatic per site returned, no confirm step** (say the price and the most a request can spend, and wait for a yes, before the first page and before any large page): `search_by_technology`. `get_tech_stack` adds no charge beyond the lookup.
 - **Free:** everything else. On `INSUFFICIENT_CREDITS` (nothing spent) or `low_balance: true`, give the person the reply's `action_url` verbatim and say what it is for. You cannot top up or upgrade for them.
 
@@ -53,7 +53,8 @@ Google's spam policies name expired domain abuse: using an expired domain mainly
 |---|---|
 | Plan, balance, what each feature costs, rate limit | `whoami` (free), `get_credit_balance`, `list_credit_transactions` |
 | What is known about one name they already have | `lookup_domain` (automatic credits, once per name per 24 hours) |
-| Missing or stale sections of that record | `lookup_domain` with `live: true`, then `confirm: true` after a yes |
+| A new report on a name looked up in the last 24 hours | `lookup_domain` with `refresh: true` (charged again: ask first) |
+| An old copy of a page | `list_history_pages` (free), then `get_history_page` (credits per page); only when the server lists them |
 | Whether a name is registered right now | `check_availability` with `names` (automatic credits per answered name) |
 | Blocklists, SPF, DMARC and DKIM for a domain | `email_reputation` inside `lookup_domain`; `check_email_reputation` only for a fresh re-check |
 | What a site was over the years, screened for spam | `check_spam_history` (confirm first), then `get_spam_history_check` if it returns an id |
@@ -82,7 +83,7 @@ Each companion runs on its own once installed. When a request matches one that i
 | `domain-auctions` | Search live and ended auctions and names about to drop | `npx skills add getrevised/skills --skill domain-auctions` |
 | `tech-stack-lookup` | What a site is built with, or find sites by technology, with the cost first | `npx skills add getrevised/skills --skill tech-stack-lookup` |
 | `domain-lookup` | Read everything Revised holds on one domain | `npx skills add getrevised/skills --skill domain-lookup` |
-| `domain-history-check` | Screen a domain's archived past for spam | `npx skills add getrevised/skills --skill domain-history-check` |
+| `domain-history-check` | Screen a domain's past for spam | `npx skills add getrevised/skills --skill domain-history-check` |
 | `domain-valuation` | A value range for a name | `npx skills add getrevised/skills --skill domain-valuation` |
 | `backlink-check` | Who links to a domain, and whether the links look real | `npx skills add getrevised/skills --skill backlink-check` |
 | `email-deliverability-check` | Blocklists and mail DNS records for a domain | `npx skills add getrevised/skills --skill email-deliverability-check` |
@@ -95,13 +96,13 @@ Each companion runs on its own once installed. When a request matches one that i
 
 1. Tell the person a lookup spends credits, then call `lookup_domain` with `domain`. The charge is automatic, once per name per 24 hours; the reply carries `credits_spent` and `balance`. The stored record comes back at once under `record`.
 2. Each section (`registration`, `links`, `traffic`, `technology`, `archive`, `valuation`, `history`, `citability`) is either `held` with an `as_of` date or `not_held` with a reason. `not_held` means Revised holds nothing: never zero, never proof about the name. Email reputation comes with every lookup under `email_reputation` (`ok`, `pending` to poll, or `failed`).
-3. Read `coverage`. When `coverage.suggest_live` is true most sections are not held: say so, and offer a live fill. Call with `live: true` and no `confirm` to get `live.estimate`, show it, and only after a yes call again with `live: true, confirm: true`. Sections come back `pending` with a poll handle; call again with `poll` set to the handle after `after_ms`. A poll spends nothing.
+3. Read `coverage`. The lookup fetches what is missing itself, at no extra charge. Sections still loading come back `pending` with a poll handle; call again with `poll` set to the handle after `after_ms`. A poll spends nothing.
 4. Add `check_spam_history` or `estimate_value` only when the question needs them: both are confirm-gated and slow, so use them on the few names that matter.
 5. Report what is held, what is not, and the dates. A subdomain is reduced to its registrable name; a path, port or IP address is refused with `INVALID_ARGUMENT`.
 
 ## Feedback and support
 
-- `send_feedback` (free) takes `category` and `message`, and optionally `tool` and `client`. Offer it when a result is wrong, confusing or missing what the person needed. Show exactly what will be sent, send only after they agree, and leave out anything private, keys and tokens.
+- `send_feedback` (free) takes `category` and `message`, and optionally `context` (such as `tool_name` and `client_name`). Offer it when a result is wrong, confusing or missing what the person needed. Show exactly what will be sent, send only after they agree, and leave out anything private, keys and tokens.
 - `contact_support` takes `category`, `subject` and `message`. Offer it only for billing, account or blocking bugs, ask first, and never put a secret in a ticket. Replies come by email; follow up with `get_support_ticket` using `ticket_id`.
 - On `RATE_LIMITED`, wait `retry_after_seconds`.
 
