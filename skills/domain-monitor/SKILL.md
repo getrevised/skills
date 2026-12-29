@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Revised MCP server (https://getrevised.com/api/mcp) connected, or a Revised API key for the REST API
 metadata:
   author: revised
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Domain monitor
@@ -43,7 +43,7 @@ Sign-in is OAuth in the browser; there is no key to paste. Then call `whoami` on
 
 - Names in the list are private to the account and appear only in that account's alerts.
 - Ask before choosing a cadence, adding a webhook or removing names.
-- Reading the list or the log never starts a live check. If the person wants fresh data on one name, that is `lookup_domain` with its own price and confirm step, and `domain-lookup` covers it.
+- Reading the list or the log never starts a live check. If the person wants fresh data on one name, that is `lookup_domain` with its own price (`refresh: true` charges again inside 24 hours), and `domain-lookup` covers it.
 - A null or missing value means Revised holds nothing, never zero. The list does not run the valuation or history checks, so those can stay null.
 - Do not promise delivery of an alert at a given time: webhooks retry with backoff and can end `dead`; say so.
 - Never put the webhook secret, or an API key, in a message you write to a file or a ticket.

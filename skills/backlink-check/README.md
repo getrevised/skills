@@ -7,7 +7,7 @@
 - Reads the stored link totals for any domain: backlinks, referring domains, referring main domains and referring pages, with their `as_of` date.
 - Shows a sample of linking sites and the top linking domains.
 - Says when Revised holds no link data for a name, and keeps that separate from zero links.
-- Offers a live fill and a deep check for the full lists of referring domains, backlinks and anchors, shows the price first and runs them only after a yes.
+- Offers a deep check for the full lists of referring domains, backlinks and anchors, shows the price first and runs it only after a yes.
 - Polls the check until it finishes and reports skipped sections and coverage notes.
 - Flags patterns worth a closer look: concentration in few domains, high spam scores, one repeated commercial anchor.
 - Labels those patterns as judgment, not as a verdict.
@@ -33,7 +33,7 @@ npx skills add getrevised/skills --skill backlink-check
 - **Codex**: `npx skills add` lands it in `.agents/skills/`; add the MCP server with `codex mcp add revised --url https://getrevised.com/api/mcp`
 - **Cursor, GitHub Copilot, Gemini CLI and other Agent Skills tools**: `npx skills add`, plus the MCP server (https://getrevised.com/docs/agent-setup)
 
-**Requirements:** a Revised account (free to start: https://getrevised.com) and the Revised MCP server connected (`https://getrevised.com/api/mcp`, OAuth). Lookups spend credits; a live fill and a deep check ask first.
+**Requirements:** a Revised account (free to start: https://getrevised.com) and the Revised MCP server connected (`https://getrevised.com/api/mcp`, OAuth). Lookups spend credits; a deep check asks first.
 
 ## Use it
 
@@ -53,7 +53,7 @@ Who links to example.com? Show the top linking domains and when the data is from
 
 1. Call `lookup_domain` and read `record.links`, starting with `data.totals`.
 2. Treat `not_held` as "we hold nothing", not zero.
-3. Offer a live fill when links are missing or stale; show `live.estimate` and ask.
+3. Poll link data still loading; a lookup fetches it at no extra charge.
 4. Offer `run_deep_check` for the full lists; show the price, run it only after a yes.
 5. Poll `get_deep_check`, then report totals, patterns and gaps.
 
